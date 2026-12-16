@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="490" viewBox="0 0 660 490" role="img" aria-labelledby="title desc">
+  <title id="title">Verify every detail</title>
+  <desc id="desc">An original comic-style quality assurance illustration with a hand holding a magnifying lens over an engineering plan.</desc>
+  <defs>
+    <pattern id="dot" width="9.5" height="9.5" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.45" fill="#142238"/>
+    </pattern>
+    <pattern id="blueDot" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.65" fill="#245cb0"/>
+    </pattern>
+    <clipPath id="lens">
+      <circle cx="361" cy="214" r="104"/>
+    </clipPath>
+    <clipPath id="grip">
+      <path d="M494 334 530 343 551 362 570 402 612 433 584 485 542 471 504 452 469 434c-12-7-17-16-20-32l-4-20-24-19c-11-10 2-27 15-19l16 10-8-20c-6-17 15-25 24-11l10 19 2-15c2-15 23-13 26 2Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Offset asymmetrical comic panels, open margin rather than a solid box. -->
+  <path d="m53 88 285-60-61 238-240 52Z" fill="#245cb0"/>
+  <path d="m53 88 285-60-61 238-240 52Z" fill="url(#dot)" opacity=".48"/>
+  <path d="m53 88 285-60-61 238-240 52Z" fill="none" stroke="#142238" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="m328 44 265 48 24 233-308 59-42-111z" fill="#dbeeff" stroke="#142238" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="m489 75 102 17 26 233-98 19 24-206z" fill="url(#blueDot)"/>
+  <path d="M104 66 70 42m73 13-25-33m28 47 12-34M582 363l34 21m-49 1 40 30m-57-23 13 37" stroke="#142238" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="m35 315 30-21-3 31 27 13-31 5-10 25-12-25-24-2 20-15Z" fill="#fff" stroke="#142238" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Blueprint layers under the lens. -->
+  <g transform="translate(133 120) rotate(-13 137 148)">
+    <path d="M19 14h294v288H19z" fill="#142238"/>
+    <path d="M0 0h294v288H0z" fill="#fff" stroke="#142238" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M0 0h294v40H0z" fill="#245cb0"/>
+    <path d="M15 19h85" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="247" cy="20" r="3.8" fill="#fff"/><circle cx="261" cy="20" r="3.8" fill="#fff"/><circle cx="275" cy="20" r="3.8" fill="#fff"/>
+    <path d="M16 64h84v50H16zM113 64h165v50H113z" fill="#e6f0ff" stroke="#142238" stroke-width="3"/>
+    <path d="M29 76h30m-30 13h49m-49 11h34m100-22h94m-94 14h72" stroke="#142238" stroke-width="3" stroke-linecap="round"/>
+    <path d="M16 129h262v34H16zm0 42h262v34H16zm0 42h262v34H16z" fill="#fff" stroke="#142238" stroke-width="3"/>
+    <g fill="#245cb0">
+      <path d="M30 138h15v15H30zm0 42h15v15H30zm0 42h15v15H30z"/>
+    </g>
+    <path d="m33 145 4 4 7-9m-11 47 4 4 7-9m-11 47 4 4 7-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M55 140h89m-89 10h55m-55 32h89m-89 10h55m-55 32h89m-89 10h55M218 147h43m-43 42h43m-43 42h43" stroke="#142238" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M19 264h64m15 0h53" stroke="#245cb0" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Thick ink magnifier rim. -->
+  <path d="m446 303 113 135-28 23-115-137Z" fill="#142238" stroke="#142238" stroke-width="7" stroke-linejoin="round"/>
+  <path d="m444 299 107 130-21 18-112-127Z" fill="#245cb0" stroke="#142238" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m456 324 83 99" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".74"/>
+  <circle cx="368" cy="219" r="123" fill="#142238"/>
+  <circle cx="361" cy="214" r="123" fill="#245cb0" stroke="#142238" stroke-width="6"/>
+  <circle cx="361" cy="214" r="105" fill="#fff" stroke="#142238" stroke-width="4.5"/>
+  <g clip-path="url(#lens)">
+    <path d="M257 110h209v210H257Z" fill="#e9f4ff"/>
+    <path d="M257 110h86v210h-86Z" fill="url(#blueDot)" opacity=".55"/>
+    <path d="M271 168h177v96H271z" fill="#fff" stroke="#142238" stroke-width="4"/>
+    <path d="M284 181h57v62h-57z" fill="#245cb0" stroke="#142238" stroke-width="4"/>
+    <path d="m294 211 14 14 25-30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M354 183h56m-56 13h73m-73 14h49" fill="none" stroke="#142238" stroke-width="4.3" stroke-linecap="round"/>
+    <path d="M354 232h62" stroke="#245cb0" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M271 282h140m-115 16h59" stroke="#142238" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="m303 111-48 109 29 1 62-111Z" fill="#fff" opacity=".64"/>
+  </g>
+  <path d="M280 159c17-32 46-50 76-54" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M414 294c17-10 32-27 40-45" fill="none" stroke="#142238" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Strong silhouette of an original illustrated hand gripping the handle. -->
+  <path d="m601 421 54 29 5 40h-87l-29-29Z" fill="#245cb0" stroke="#142238" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="m606 430 47 27 7 27-46-28Z" fill="url(#dot)"/>
+  <path d="M494 334 530 343 551 362 570 402 612 433 584 485 542 471 504 452 469 434c-12-7-17-16-20-32l-4-20-24-19c-11-10 2-27 15-19l16 10-8-20c-6-17 15-25 24-11l10 19 2-15c2-15 23-13 26 2Z" fill="#fff" stroke="#142238" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="m450 359-7 47 26 32 80 32 44-34-45 1-44-27-21-26-17-18Z" fill="url(#dot)" clip-path="url(#grip)" opacity=".7"/>
+  <path d="M453 355l25 27m0-40 19 27m-17 13c8 4 17 6 23 6m3-47 16 27m0 31c11 14 19 20 37 27m-93-31 5 16" fill="none" stroke="#142238" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="m612 433-28 52-21-12 32-50z" fill="#dbeaff" stroke="#142238" stroke-width="4"/>
+
+  <!-- A small burst in the negative space: useful signal, not random decoration. -->
+  <g transform="translate(511 35) rotate(12)">
+    <path d="M0 40 26 30 19 4 43 18 61 0 65 28 92 24 76 47 92 67 64 63 55 88 41 67 16 80 22 55Z" fill="#142238" transform="translate(6 5)"/>
+    <path d="M0 40 26 30 19 4 43 18 61 0 65 28 92 24 76 47 92 67 64 63 55 88 41 67 16 80 22 55Z" fill="#fff" stroke="#142238" stroke-width="4.8" stroke-linejoin="round"/>
+    <path d="m30 45 14 15 25-30" fill="none" stroke="#245cb0" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

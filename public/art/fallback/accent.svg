@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="210" viewBox="-10 -8 320 210" role="img" aria-labelledby="title">
+  <title id="title">Comic build accent</title>
+  <defs>
+    <pattern id="halftone" width="6.5" height="6.5" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.25" fill="#245cb0"/>
+    </pattern>
+  </defs>
+  <path d="M12 86 52 69 13 41 70 42 53 10 112 25 139 1 164 24 217 5 218 35 276 32 255 64 297 83 254 105 275 149 223 141 220 174 167 149 132 193 112 149 52 165 71 126 12 121 47 102Z" fill="#142238" transform="translate(3 1)"/>
+  <path d="M6 78 47 62 12 37 63 34 45 5 107 18 132 0 160 18 208 3 211 29 267 26 249 57 290 76 248 98 267 141 217 133 213 166 163 141 129 184 108 141 48 157 66 118 6 114 41 94Z" fill="#fff" stroke="#142238" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M14 81 47 68 24 39 63 42 52 14 100 29 124 11 153 31 196 11 196 37 252 39 236 59 271 78 234 92 246 128 202 120 198 149 161 129 133 165 115 129 61 142 78 111 24 107 56 93Z" fill="url(#halftone)" opacity=".62"/>
+  <path d="m38 60 192-16 27 43-190 23-35-16Z" fill="#245cb0" stroke="#142238" stroke-width="4.8" stroke-linejoin="round"/>
+  <text x="63" y="91" transform="rotate(-6 63 91)" font-size="43" font-family="Impact, Arial Black, sans-serif" font-weight="900" letter-spacing="-1" fill="#fff" stroke="#142238" stroke-width="1.8" paint-order="stroke">BUILD!</text>
+  <path d="m220 121 15 9-15 10m-7-35 19-5M38 22l-15-9m-5 22L0 31" fill="none" stroke="#142238" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

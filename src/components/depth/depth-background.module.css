@@ -1,0 +1,499 @@
+/* Isolated section keeps the decorative negative-z artwork behind its content. */
+.section {
+  position: relative;
+  isolation: isolate;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  --depth-scale: 1;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.layer::before,
+.layer::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.far {
+  --depth-x: 16px;
+  --depth-y: 100px;
+}
+
+.mid {
+  --depth-x: -32px;
+  --depth-y: 48px;
+}
+
+.near {
+  --depth-x: 54px;
+  --depth-y: -70px;
+}
+
+/* A: broad paper planes at staggered distances; leave the copy in white
+ * space. The separate foreground component carries the blurred C facets. */
+.hero .far {
+  --depth-x: 12px;
+  --depth-y: 100px;
+}
+
+.hero .far::before {
+  inset: -24% -12% -23% 48%;
+  background: linear-gradient(145deg, #fcfdff 8%, #e0ecf9 100%);
+  clip-path: polygon(31% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.hero .mid {
+  --depth-x: -22px;
+  --depth-y: 48px;
+}
+
+.hero .mid::before {
+  inset: -8% -13% -14% 56%;
+  background: linear-gradient(156deg, #fff 1%, #f3f7fd 33%, #d6e6f7 100%);
+  clip-path: polygon(29% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.hero .mid::after {
+  top: 44%;
+  right: -15%;
+  width: 62%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b1cbe9 65%, #d4e4f5);
+  transform: rotate(-38deg);
+}
+
+.hero .near {
+  --depth-x: 30px;
+}
+
+.hero .near::before {
+  inset: 13% -15% -20% 67%;
+  background: linear-gradient(142deg, #c8dcef75, #edf5ff66 42%, #d7e7f938);
+  clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Quiet the old small accents so the crystal and paper planes read as depth,
+ * instead of placing an additional graphic pattern over the scene. */
+.section:global(.masthead) > :global(.hero-far) {
+  opacity: .38;
+}
+
+.section:global(.masthead) > :global(.hero-near) {
+  opacity: .35;
+}
+
+/* Engineering: a pale architectural face below the artwork, not the copy. */
+.engineering .far::before {
+  inset: -27% -11% -28% 47%;
+  background: linear-gradient(128deg, #f2f7fd 12%, #e4effc 94%);
+  opacity: .88;
+  clip-path: polygon(45% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.engineering .mid::before {
+  top: 17%;
+  right: -15%;
+  width: 53%;
+  height: 110%;
+  background: linear-gradient(152deg, #f5f9fe9c, #d5e6fa80);
+  opacity: .84;
+  clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.engineering .mid::after {
+  top: 70%;
+  right: -20%;
+  width: 62%;
+  height: 1px;
+  background: #c3d8ef;
+  transform: rotate(-36deg);
+}
+
+.engineering .near::before {
+  top: 12%;
+  right: -2%;
+  width: 24%;
+  height: 35%;
+  background: radial-gradient(circle, #3773c1 0 1px, transparent 1.65px) 0 0 / 10px 10px;
+  opacity: .17;
+  mask-image: linear-gradient(112deg, transparent 4%, #000 100%);
+  clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 74%);
+}
+
+.engineering .near::after {
+  top: 85%;
+  right: -4%;
+  width: 27%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c7dcf3);
+  transform: rotate(-36deg);
+}
+
+/* Quality: heavier cobalt on the left; white editorial copy stays on navy. */
+.quality .far::before {
+  inset: -28% 31% -28% -20%;
+  background: linear-gradient(140deg, #213c63 12%, #182b48 100%);
+  clip-path: polygon(0 0, 100% 0, 65% 100%, 0 100%);
+}
+
+.quality .far::after {
+  inset: -23% -16% -23% 70%;
+  background: linear-gradient(135deg, #1c3151, #1b315148);
+  clip-path: polygon(66% 0, 100% 0, 100% 100%, 7% 100%);
+}
+
+.quality .mid {
+  --depth-x: 32px;
+}
+
+.quality .mid::before {
+  left: -14%;
+  top: 23%;
+  width: 68%;
+  height: 100%;
+  background: linear-gradient(142deg, #2b518891, #1b345542);
+  clip-path: polygon(0 0, 100% 0, 64% 100%, 0 100%);
+}
+
+.quality .mid::after {
+  left: -15%;
+  top: 74%;
+  width: 74%;
+  height: 1px;
+  background: #6190ca48;
+  transform: rotate(-34deg);
+}
+
+.quality .near {
+  --depth-x: -54px;
+}
+
+.quality .near::before {
+  top: 11%;
+  left: -1%;
+  width: 23%;
+  height: 53%;
+  background: radial-gradient(circle, #8cb5e7 0 1px, transparent 1.7px) 0 0 / 11px 11px;
+  opacity: .22;
+  mask-image: linear-gradient(110deg, #000, transparent 92%);
+  clip-path: polygon(0 0, 100% 12%, 63% 100%, 0 100%);
+}
+
+.quality .near::after {
+  bottom: 10%;
+  right: -8%;
+  width: 32%;
+  height: 1px;
+  background: linear-gradient(90deg, #5278ac00, #5278ac8a);
+  transform: rotate(-35deg);
+}
+
+/* Works: the mockups are the visible foreground; the paper plane is quiet. */
+.works .far::before {
+  inset: -23% -16% -28% 56%;
+  background: linear-gradient(142deg, #f4f8fd 15%, #edf4fc);
+  opacity: .88;
+  clip-path: polygon(44% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.works .mid::before {
+  top: 28%;
+  right: -13%;
+  width: 46%;
+  height: 104%;
+  background: #e3effb74;
+  opacity: .84;
+  clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.works .mid::after {
+  top: 14%;
+  right: -19%;
+  width: 60%;
+  height: 1px;
+  background: #d0e1f3;
+  transform: rotate(-30deg);
+}
+
+.works .near::before {
+  top: 6%;
+  right: -2%;
+  width: 17%;
+  height: 24%;
+  background: radial-gradient(circle, #4b7fc6 0 1px, transparent 1.65px) 0 0 / 10px 10px;
+  opacity: .12;
+  mask-image: linear-gradient(105deg, transparent, #000);
+  clip-path: polygon(37% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* About: paper folds behind the pen illustration, with open white copy. */
+.about .far::before {
+  inset: -30% -19% -32% 51%;
+  background: linear-gradient(145deg, #f7faff 12%, #e8f1fc);
+  opacity: .88;
+  clip-path: polygon(46% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.about .mid::before {
+  top: 22%;
+  right: -12%;
+  width: 42%;
+  height: 110%;
+  background: #dceafb70;
+  opacity: .84;
+  clip-path: polygon(42% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.about .mid::after {
+  top: 54%;
+  right: -19%;
+  width: 55%;
+  height: 1px;
+  background: #cbddf3;
+  transform: rotate(-35deg);
+}
+
+.about .near::before {
+  top: 14%;
+  right: -2%;
+  width: 22%;
+  height: 41%;
+  background: radial-gradient(circle, #3973be 0 1px, transparent 1.65px) 0 0 / 10px 10px;
+  opacity: .14;
+  mask-image: linear-gradient(120deg, transparent, #000);
+  clip-path: polygon(39% 0, 100% 0, 100% 100%, 0 78%);
+}
+
+/* Inquiry: a simple bright backdrop. Keep the form and labels in the
+ * foreground, with only the paper face and fine accent lines moving. */
+.inquiry .far::before {
+  inset: -23% -17% -25% 57%;
+  background: linear-gradient(136deg, #f8fbff 12%, #e8f1fc 100%);
+  opacity: .78;
+  clip-path: polygon(44% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.inquiry .mid::before {
+  top: 17%;
+  right: -13%;
+  width: 44%;
+  height: 105%;
+  background: #edf4fc70;
+  clip-path: polygon(35% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.inquiry .near::before {
+  top: 71%;
+  right: -11%;
+  width: 44%;
+  height: 1px;
+  background: #d4e4f5;
+  transform: rotate(-30deg);
+}
+
+/* The controller supplies a single clamped -1…1 value to the section canvas.
+ * Transform only the three planes, never content or section geometry. */
+@media (prefers-reduced-motion: no-preference) {
+  .background[data-depth-motion="active"] .layer {
+    transform: translate3d(
+      calc(var(--depth-x) * var(--depth-progress, 0) * var(--depth-scale)),
+      calc(var(--depth-y) * var(--depth-progress, 0) * var(--depth-scale)),
+      0
+    );
+  }
+}
+
+@media (max-width: 690px) {
+  .background {
+    --depth-scale: .55;
+  }
+
+  /* On stacked layouts the wide left-to-right division becomes a bottom
+   * paper face. Text and the navigation stay clear and bright. */
+  .engineering .far::before,
+  .about .far::before {
+    inset: 22% -37% -18% -17%;
+    clip-path: polygon(75% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .engineering .mid::before,
+  .about .mid::before {
+    top: 43%;
+    right: -34%;
+    width: 85%;
+    height: 71%;
+  }
+
+  .engineering .near::before,
+  .about .near::before {
+    top: 36%;
+    right: -3%;
+    width: 29%;
+  }
+
+  .inquiry .far::before {
+    inset: 18% -35% -18% -11%;
+  }
+
+  .inquiry .mid::before {
+    top: 34%;
+    right: -30%;
+    width: 75%;
+    height: 86%;
+  }
+
+  .quality .far::before {
+    inset: 24% -4% -28% -37%;
+    clip-path: polygon(0 0, 100% 8%, 70% 100%, 0 100%);
+  }
+
+  .quality .mid::before {
+    top: 51%;
+    width: 95%;
+    height: 80%;
+  }
+
+  .quality .near::before {
+    top: 44%;
+    width: 33%;
+  }
+
+  .works .far::before {
+    inset: -12% -31% -12% 46%;
+  }
+
+  .works .mid::before {
+    top: 22%;
+    right: -35%;
+    width: 70%;
+    height: 100%;
+  }
+
+  .hero .far::before {
+    inset: 14% -33% -25% 4%;
+    clip-path: polygon(67% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .hero .mid::before {
+    inset: 28% -30% -18% 22%;
+    clip-path: polygon(37% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .hero .near::before {
+    inset: 42% -25% -20% 41%;
+    clip-path: polygon(47% 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* The incoming chapter is a real, opaque cut sheet. Its entire background
+ * reaches into the previous chapter's empty tail. All three leading vertices
+ * remain at or above the flow boundary, so no horizontal join or floating wedge is
+ * exposed. Content and the Hero scene keep their original layout. */
+.background:not(.hero) {
+  --chapter-overlap: clamp(30px, 4.25vw, 62px);
+  --chapter-raised-rest: clamp(5px, .7vw, 10px);
+  --chapter-travel: clamp(5px, .75vw, 11px);
+  --chapter-remaining: 0;
+  --chapter-raised: calc(var(--chapter-raised-rest) + var(--chapter-travel) * var(--chapter-remaining));
+  --chapter-left: var(--chapter-overlap);
+  --chapter-right: var(--chapter-raised);
+  --chapter-fold-x: 68%;
+  --chapter-fold-y: calc(var(--chapter-overlap) - 3px);
+  --chapter-shadow-left: 2px;
+  --chapter-shadow-right: 3px;
+  --chapter-shadow-color: #b1c7e3;
+  inset-block-start: calc(0px - var(--chapter-overlap));
+  /* Full-bleed artwork even where the content column has a maximum width. */
+  inset-inline: calc(50% - 50vw);
+}
+
+/* The Hero's scroll cue sits near its left edge, so the cut rises rightward
+ * and uses a shallower minimum overlap on small screens. */
+.background.engineering {
+  --chapter-overlap: clamp(25px, 4.25vw, 62px);
+}
+
+.background.works,
+.background.about {
+  --chapter-left: var(--chapter-raised);
+  --chapter-right: var(--chapter-overlap);
+  --chapter-fold-x: 32%;
+  --chapter-shadow-left: 3px;
+  --chapter-shadow-right: 2px;
+}
+
+.background.works {
+  --chapter-shadow-color: #365171;
+}
+
+.background.quality {
+  --chapter-surface: var(--ink);
+  --chapter-shadow-color: #6486b0;
+}
+
+.background.contact {
+  --chapter-surface: var(--ice);
+  --chapter-overlap: clamp(24px, 3vw, 40px);
+  --chapter-raised-rest: clamp(5px, .55vw, 8px);
+}
+
+.chapterTransition,
+.chapterPaper,
+.chapterEdge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.chapterPaper {
+  background: var(--chapter-surface, #fff);
+  clip-path: polygon(
+    0 var(--chapter-left),
+    var(--chapter-fold-x) var(--chapter-fold-y),
+    100% var(--chapter-right),
+    100% 100%,
+    0 100%
+  );
+}
+
+/* C: a subtle hard offset follows the folded paper edge, not a loud stripe.
+ * The deeper end has a 3px shadow; the long, quiet segment has 2px. */
+.chapterEdge {
+  background: var(--chapter-shadow-color);
+  clip-path: polygon(
+    0 calc(var(--chapter-left) - var(--chapter-shadow-left)),
+    var(--chapter-fold-x) calc(var(--chapter-fold-y) - 2px),
+    100% calc(var(--chapter-right) - var(--chapter-shadow-right)),
+    100% 100%,
+    0 100%
+  );
+}
+
+.section :global(.chapter-line) {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section[data-chapter-motion="active"] .background:not(.hero) {
+    --chapter-clamped: clamp(0, var(--chapter-progress, 1), 1);
+    --chapter-eased: calc(var(--chapter-clamped) * var(--chapter-clamped) * (3 - 2 * var(--chapter-clamped)));
+    --chapter-remaining: calc(1 - var(--chapter-eased));
+  }
+
+  .section[data-chapter-motion="active"] :global(.chapter-line) {
+    transform: scaleX(calc(.18 + .82 * clamp(0, var(--chapter-progress, 1), 1)));
+    transform-origin: left center;
+    opacity: calc(.65 + .35 * clamp(0, var(--chapter-progress, 1), 1));
+  }
+}

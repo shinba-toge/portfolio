@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="490" viewBox="0 0 680 490" role="img" aria-labelledby="title desc">
+  <title id="title">Design, then build</title>
+  <desc id="desc">An original comic-style illustration of hands arranging interface components into a blueprint.</desc>
+  <defs>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.65" fill="#245cb0"/>
+    </pattern>
+    <pattern id="inkdots" width="7.5" height="7.5" patternUnits="userSpaceOnUse">
+      <circle cx="1.7" cy="1.7" r="1.3" fill="#142238"/>
+    </pattern>
+    <pattern id="stripes" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0v7" stroke="#142238" stroke-width="1.7"/>
+    </pattern>
+    <clipPath id="handclip">
+      <path d="M52 358L112 332 158 337 190 318C202 311 213 318 212 331L197 350 269 302C290 288 304 310 286 323L242 356 282 343C302 336 311 357 292 367L250 382 275 380C293 377 298 398 277 406L239 421C229 426 210 435 187 437L136 439 87 467Z"/>
+    </clipPath>
+    <clipPath id="screenclip">
+      <path d="M215 100 536 65 569 307 249 342Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Ink plate: an asymmetric, intentionally open comic frame. -->
+  <path d="M94 133 327 32 592 103 646 325 466 457 178 440 41 307Z" fill="#e7f2ff"/>
+  <path d="M99 130 290 45 237 176 77 257 42 307Z" fill="url(#dots)" opacity=".9"/>
+  <path d="M581 141 647 325 466 456 530 273Z" fill="url(#dots)" opacity=".82"/>
+  <path d="M68 200 117 173M68 222 142 177M543 406 607 364M553 422 613 376" fill="none" stroke="#142238" stroke-width="3" stroke-linecap="round"/>
+  <path d="M110 283 126 270 124 288 142 293 123 301 119 319 111 302 94 303 105 292Z" fill="#fff" stroke="#142238" stroke-width="3.5"/>
+
+  <!-- A sketch card deliberately tilted, held apart from the clean blueprint. -->
+  <g transform="translate(70 77) rotate(-11 76 90)">
+    <rect x="8" y="8" width="154" height="186" rx="3" fill="#142238"/>
+    <path d="M0 0H151V182H0Z" fill="#fff" stroke="#142238" stroke-width="5"/>
+    <path d="M1 0H150V26H1Z" fill="#245cb0"/>
+    <path d="M16 13h38M112 13h9m10 0h8" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M15 43 64 41 64 91 15 89Z" fill="#e1eeff" stroke="#142238" stroke-width="2.8" stroke-dasharray="5 4"/>
+    <path d="m19 48 40 37m-1-37-39 38M81 45l52-1m-52 14 44 0m-44 13 50 1m-50 14 41-1" stroke="#142238" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+    <path d="m14 109 120 1-1 17-119 2z" fill="#dceaff" stroke="#142238" stroke-width="2.5"/>
+    <path d="m15 142 54-1-1 23-53 0zm65 0 54-1v23H81z" fill="none" stroke="#142238" stroke-width="2.5"/>
+    <path d="M22 174h26m41 0h37" stroke="#142238" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="146" cy="8" r="19" fill="#ffdf66" stroke="#142238" stroke-width="4"/>
+    <path d="m137 8 6 6 11-13" stroke="#142238" stroke-width="3.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M205 130c22-9 40-13 62-12l-11-14 24 14-24 17 7-13c-24 0-41 5-54 12" fill="#245cb0" stroke="#142238" stroke-width="1.9"/>
+
+  <!-- Main screen: coherent UI grid becomes a designed product. -->
+  <path d="M228 109 549 74 582 316 263 352Z" fill="#142238"/>
+  <path d="M215 100 536 65 569 307 249 342Z" fill="#fff" stroke="#142238" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M215 100 536 65 542 103 220 138Z" fill="#245cb0" stroke="#142238" stroke-width="4"/>
+  <circle cx="229" cy="117" r="3.5" fill="#fff"/><circle cx="241" cy="116" r="3.5" fill="#fff"/><circle cx="253" cy="115" r="3.5" fill="#fff"/>
+  <path d="m502 88 22-2" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M222 138 288 131 313 335 249 342Z" fill="#eef5ff"/>
+  <path d="M289 132 313 335" fill="none" stroke="#142238" stroke-width="2.5"/>
+  <g fill="#245cb0" stroke="#142238" stroke-width="2.4" clip-path="url(#screenclip)">
+    <path d="m239 159 13-2 1.7 13-13 1.7z" fill="#245cb0"/>
+    <path d="m243 183 13-2 1.7 13-13 1.7z" fill="#fff"/>
+    <path d="m246 207 13-2 1.7 13-13 1.7z" fill="#fff"/>
+    <path d="m250 232 13-2 1.7 13-13 1.7z" fill="#fff"/>
+  </g>
+  <path d="m307 152 96-11" stroke="#142238" stroke-width="5" stroke-linecap="round"/>
+  <path d="m308 163 59-7" stroke="#245cb0" stroke-width="3.3" stroke-linecap="round"/>
+  <path d="M310 177 421 165 431 244 321 258Z" fill="#dbeaff" stroke="#142238" stroke-width="3.5"/>
+  <g stroke="#142238" stroke-width="3.1" stroke-linejoin="round">
+    <path d="m327 240 15-26 13 10 14-35 15 16 18-27 10 50Z" fill="#245cb0"/>
+    <path d="M327 240 412 230" fill="none"/>
+  </g>
+  <path d="M442 163 532 153 541 231 451 241Z" fill="#f2f8ff" stroke="#142238" stroke-width="3.5"/>
+  <path d="m462 220-4-31 12-2 4 31zm23-3-6-44 12-2 6 45zm23-3-6-52 12-1 7 51z" fill="#245cb0"/>
+  <path d="M326 269 545 245 550 286 332 310Z" fill="#fff" stroke="#142238" stroke-width="3.5"/>
+  <path d="m338 280 66-7m-64 19 31-3m59-20 31-4m-29 16 52-6" fill="none" stroke="#142238" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="m501 259 31-4 3 22-31 4Z" fill="#245cb0" stroke="#142238" stroke-width="2.5"/>
+  <path d="m505 267 7 6 12-13" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Hand holding the translated layout block. -->
+  <path d="M15 378 73 342 126 413 90 474 36 488Z" fill="#245cb0" stroke="#142238" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="m30 392 55-37 22 31-56 40z" fill="url(#inkdots)" opacity=".62"/>
+  <path d="M52 358L112 332 158 337 190 318C202 311 213 318 212 331L197 350 269 302C290 288 304 310 286 323L242 356 282 343C302 336 311 357 292 367L250 382 275 380C293 377 298 398 277 406L239 421C229 426 210 435 187 437L136 439 87 467Z" fill="#fff" stroke="#142238" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="m62 349 18 88 56-14 49 9 61-24 49-45-75 28-34 13-30-17-28-12Z" fill="url(#inkdots)" clip-path="url(#handclip)" opacity=".66"/>
+  <path d="M130 368c19 10 33 22 41 40m26-58c-10 7-17 13-20 22m67-17-18 7m24 21-17 5m42-76-13 10m-99 95c18 3 38 2 56-6" fill="none" stroke="#142238" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M55 357 111 333 129 349 77 386Z" fill="#e1efff" stroke="#142238" stroke-width="4"/>
+
+  <!-- A second hand snapping the finished component into place. -->
+  <path d="m680 310-50-85-48 22 8 57 30 55 60 8z" fill="#245cb0" stroke="#142238" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m630 237 50 76v23l-38-45z" fill="url(#inkdots)" opacity=".65"/>
+  <path d="M628 248 600 215l-25-36-23-55c-4-12-20-13-23 0l17 55-42-45c-13-13-30 2-20 14l37 43-29-22c-13-10-26 8-15 18l24 22-24-9c-14-5-24 13-9 21l29 15 14 24c11 18 27 26 45 33l30 13Z" fill="#fff" stroke="#142238" stroke-width="5.4" stroke-linejoin="round"/>
+  <path d="M547 179c10 10 18 24 19 36m-42-24 13 13m-36 5 21 16m-23 9c8 1 14 6 17 12m30 14c3 5 11 8 20 11m-17-142 6 15" fill="none" stroke="#142238" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M552 258c-18-23-31-43-45-58l-20-19 45 33 39 30 37 9-23 34-30-14Z" fill="url(#inkdots)" opacity=".48"/>
+  <path d="m600 216 28 33-20 48-22-16z" fill="#e1efff" stroke="#142238" stroke-width="4"/>
+
+  <!-- Restrained action burst, custom drawn rather than a copied comic asset. -->
+  <g transform="translate(559 37) rotate(11)">
+    <path d="m0 20 19-2L15 0l16 12L42 0l3 20 25-4-15 18 16 18-25-4-6 23-10-20-19 9 8-22-20-8 19-4Z" fill="#142238" transform="translate(5 5)"/>
+    <path d="m0 20 19-2L15 0l16 12L42 0l3 20 25-4-15 18 16 18-25-4-6 23-10-20-19 9 8-22-20-8 19-4Z" fill="#fff" stroke="#142238" stroke-width="4.1" stroke-linejoin="round"/>
+    <path d="m27 28 9 8 13-18" fill="none" stroke="#245cb0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

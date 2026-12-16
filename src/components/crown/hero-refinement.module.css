@@ -1,0 +1,361 @@
+/* The editorial canvas remains a background layer. Real content occupies
+ * responsive flow tracks, so zooming text grows the hero rather than clipping it. */
+.hero:global(.masthead) {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(650px, calc(100svh - 80px), 850px);
+  overflow: hidden;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+  align-items: center;
+  column-gap: clamp(14px, 2cqw, 32px);
+  row-gap: 12px;
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+  padding: clamp(20px, 2.5cqw, 36px) clamp(1rem, 4.5cqw, 4.5rem) 22px;
+  position: relative;
+  z-index: 3;
+}
+
+.hero:global(.masthead) :global(.hero-copy) {
+  position: static;
+  width: auto;
+  min-width: 0;
+  pointer-events: auto;
+}
+
+.hero:global(.masthead) :global(.hero-copy h1) {
+  max-width: 100%;
+  font-size: clamp(3.2rem, 8.1cqw, 7.6rem);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.hero:global(.masthead) :global(.hero-copy .skew-cta) {
+  --graphic-shadow-depth: 10px;
+  max-width: calc(100% - var(--graphic-shadow-depth) - 2px);
+  box-shadow: none;
+  gap: clamp(12px, 2cqw, 36px);
+  overflow-wrap: anywhere;
+}
+
+.visualColumn {
+  display: grid;
+  align-self: stretch;
+  align-content: center;
+  gap: clamp(12px, 1.4cqw, 22px);
+  min-width: 0;
+}
+
+.crownPanel {
+  min-width: 0;
+  display: grid;
+  position: relative;
+}
+
+.hero:global(.masthead) :global(.hero-art) {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: clamp(320px, 39cqw, 580px);
+  min-width: 0;
+}
+
+.hero:global(.masthead) :global(.orbit-area) {
+  inset: 0;
+}
+
+/* Keep the three auxiliary controls contextual. Reserve room only within the
+ * artwork for the small persistent playback button; neither needs a new row.
+ * The explicit focus latch preserves native Tab traversal at the focus edge. */
+.hero:global(.masthead) :global(.hero-actions) {
+  position: absolute;
+  inset: auto 52px 8px 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  width: auto;
+  padding-inline: 4px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hero:global(.masthead) .crownPanel[data-crown-ready="true"]:is([data-controls-open="true"], [data-controls-focused="true"]) :global(.hero-actions) {
+  visibility: visible;
+}
+
+.hero:global(.masthead) .crownPanel:has(.playbackButton:disabled) :global(.hero-actions) {
+  inset-inline-end: 0;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+  pointer-events: auto;
+}
+
+.hero:global(.masthead) :global(.hero-actions button) {
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding: 7px 11px;
+  font-size: .8rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  border: 1px solid #c5d5eb;
+  background: #fff;
+  white-space: normal;
+}
+
+.playbackButton {
+  position: absolute;
+  inset: auto 4px 8px auto;
+  width: 44px;
+  height: 44px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 0;
+}
+
+.playbackButton::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--ink);
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--blue);
+  transform: skew(-5deg);
+  z-index: -1;
+}
+
+.playbackButton svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.playbackButton:disabled {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hero:global(.masthead) :global(.hero-projects) {
+  position: static;
+  inset: auto;
+  --deck-shadow-depth: 8px;
+  width: min(100%, 25rem);
+  justify-self: end;
+  gap: calc(var(--deck-shadow-depth) + 4px);
+  padding-block-end: var(--deck-shadow-depth);
+  transform: rotate(-3deg);
+  margin-inline: 6px;
+  min-width: 0;
+}
+
+.hero:global(.masthead) :global(.hero-projects > a) {
+  --graphic-shadow-depth: var(--deck-shadow-depth);
+  box-shadow: none;
+  grid-template-columns: minmax(24px,max-content) minmax(0,1fr) minmax(24px,max-content);
+  min-width: 0;
+  min-height: 50px;
+}
+
+.hero:global(.masthead) :global(.hero-projects > a:first-of-type) {
+  background: #fff;
+  color: var(--ink);
+  transform: translateX(-6px);
+}
+
+.hero:global(.masthead) :global(.hero-projects > a:first-of-type b) {
+  background: var(--ink);
+  color: #fff;
+}
+
+.hero:global(.masthead) :global(.hero-projects a strong) {
+  font-size: clamp(.9rem, 1.25cqw, 1.05rem);
+  overflow-wrap: anywhere;
+}
+
+.hero:global(.masthead) :global(.hero-projects > a > span) {
+  font-size: 1.05rem;
+}
+
+.hero:global(.masthead) :global(.scroll-cue) {
+  position: static;
+  inset: auto;
+  grid-column: 1 / -1;
+  justify-self: start;
+  align-self: end;
+  min-height: 44px;
+  font-size: .75rem;
+  overflow-wrap: anywhere;
+}
+
+.hero:global(.masthead) :global(.hero-copy .skew-cta:hover) {
+  transform: skew(-6deg);
+}
+
+.hero:global(.masthead) :global(.hero-projects > a:focus-visible) {
+  --graphic-shadow-color: var(--ink);
+  background: var(--blue);
+  color: #fff;
+}
+
+.hero:global(.masthead) :global(.hero-projects > a:focus-visible b) {
+  background: #fff;
+  color: var(--blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero:global(.masthead) .crownPanel[data-crown-ready="true"]:hover :global(.hero-actions) {
+    visibility: visible;
+  }
+
+  .hero:global(.masthead) :global(.hero-projects > a:hover) {
+    --graphic-shadow-color: var(--ink);
+    background: var(--blue);
+    color: #fff;
+  }
+  .hero:global(.masthead) :global(.hero-projects > a:hover b) {
+    background: #fff;
+    color: var(--blue);
+  }
+  .hero:global(.masthead) :global(.hero-actions button:not(:disabled):hover) {
+    background: var(--ice);
+  }
+  .playbackButton:not(:disabled):hover::before {
+    background: var(--ice);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero:global(.masthead) :global(.hero-projects > a) {
+    transition: translate 160ms ease-out;
+  }
+  .hero:global(.masthead) :global(.hero-projects > a:hover) {
+    translate: -2px -2px;
+  }
+  .hero:global(.masthead) :global(.hero-copy .skew-cta:hover) {
+    transform: skew(-6deg) translate(-2px,-2px);
+  }
+}
+
+/* A rem-based container breakpoint follows browser text scaling as well as
+ * viewport width. At 200% text, a 720px viewport receives the stacked layout. */
+@container (max-width: 43rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: clamp(20px, 7cqw, 36px) 22px;
+    row-gap: 22px;
+  }
+
+  .hero:global(.masthead) :global(.hero-copy h1) {
+    font-size: clamp(2.7rem, calc(10cqw + 1.15rem), 5.8rem);
+  }
+
+  .visualColumn {
+    gap: 19px;
+  }
+
+  .hero:global(.masthead) :global(.hero-art) {
+    height: clamp(245px, 72cqw, 420px);
+  }
+
+  .hero:global(.masthead) :global(.hero-copy .skew-cta) {
+    --graphic-shadow-depth: 7px;
+  }
+
+  .hero:global(.masthead) :global(.hero-projects) {
+    --deck-shadow-depth: 6px;
+    justify-self: center;
+    width: calc(100% - 14px);
+    transform: rotate(-2deg);
+    max-width: 32rem;
+    margin: 0;
+  }
+
+  .hero:global(.masthead) :global(.hero-projects > a) {
+    min-height: 50px;
+  }
+
+  .hero:global(.masthead) :global(.hero-projects p) {
+    font-size: .8rem;
+  }
+}
+
+/* Very small or enlarged text can extend the flow tracks, but never require
+ * a fixed white space beneath the header or overlap the art panel. */
+@media (max-width: 390px) {
+  .hero:global(.masthead) {
+    min-height: 0;
+  }
+}
+
+/* A compact desktop stage keeps the three work links and scroll cue inside
+ * the first view. The camera moves closer instead of shrinking the crystal. */
+@container (min-width: 60rem) {
+  .layout {
+    padding-block-start: 24px;
+    row-gap: 8px;
+  }
+
+  .visualColumn {
+    gap: 12px;
+  }
+
+  .hero:global(.masthead) :global(.hero-art) {
+    height: clamp(350px, 32cqw, 465px);
+    width: calc(100% + 6cqw);
+    margin-inline-start: -6cqw;
+    --crown-camera-distance: 8.5;
+  }
+}
+
+/* At ordinary text sizes, shorter desktop windows should show the complete
+ * three-card deck and scroll cue. Remove the old 650px floor and reduce only
+ * the art's vertical allocation; enlarged text still grows in normal flow. */
+@media (min-width: 1000px) and (max-height: 820px) {
+  .hero:global(.masthead) {
+    min-height: max(0px, calc(100svh - 80px));
+  }
+
+  @container (min-width: 60rem) {
+    .layout {
+      padding-block-start: 18px;
+    }
+
+    .hero:global(.masthead) :global(.hero-art) {
+      height: min(clamp(350px, 32cqw, 465px), clamp(250px, calc(100svh - 405px), 420px));
+    }
+  }
+}

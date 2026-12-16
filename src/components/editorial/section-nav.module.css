@@ -1,0 +1,192 @@
+/* Transparent dock: reserve space for the two angled faces, their cobalt
+ * extrusions, and focus rings within the measured, scrollable offset. */
+.nav {
+  --nav-depth: 8px;
+  --nav-gutter: max(5vw, 16px);
+  position: fixed;
+  z-index: 9;
+  inset-block-start: max(12px, env(safe-area-inset-top, 0px));
+  inset-inline-end: var(--nav-gutter);
+  max-inline-size: calc(100% - 2 * var(--nav-gutter));
+  display: flex;
+  /* Keep Top beside the rail; its links can reflow without moving Top
+   * onto a third row. The dock measures its height. */
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 4px calc(var(--nav-depth) + 8px) calc(var(--nav-depth) + 6px) 12px;
+  max-block-size: 40vh;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.nav[hidden] {
+  display: none;
+}
+
+.rail,
+.top {
+  --graphic-shadow-depth: var(--nav-depth);
+  position: relative;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  transform: skew(-6deg);
+  border: 1px solid var(--ink, #142238);
+}
+
+.rail {
+  flex: 0 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-inline: 6px;
+  gap: 2px;
+  background: var(--ink, #142238);
+  color: #fff;
+  border-color: #8095b0;
+}
+
+.nav .rail a,
+.nav .top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: 5px 11px;
+  font-size: .85rem;
+  font-weight: 720;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.nav .rail a {
+  position: relative;
+  isolation: isolate;
+  max-inline-size: 100%;
+  color: #fff;
+  transform: skew(6deg);
+}
+
+.nav .rail a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 4px 2px;
+  pointer-events: none;
+  background: var(--blue, #245cb0);
+  opacity: 0;
+  transform: skew(-6deg) scaleX(.3);
+  transform-origin: left center;
+}
+
+.nav .rail a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+
+.nav .rail a:focus-visible::before {
+  opacity: 1;
+  transform: skew(-6deg) scaleX(1);
+}
+
+.nav .top {
+  flex: 0 0 auto;
+  min-block-size: 46px;
+  padding-inline: 14px;
+  color: var(--ink, #142238);
+  background: #fff;
+}
+
+.nav .top span {
+  color: var(--blue, #245cb0);
+}
+
+.nav .top:focus-visible {
+  outline: 3px solid var(--blue, #245cb0);
+  outline-offset: -4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav .rail a:hover::before {
+    opacity: 1;
+    transform: skew(-6deg) scaleX(1);
+  }
+
+  .nav .top:hover {
+    color: #fff;
+    background: var(--ink, #142238);
+    border-color: #8095b0;
+  }
+
+  .nav .top:hover span {
+    color: #fff;
+  }
+
+  .nav .top:hover:focus-visible {
+    outline-color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav .rail a::before {
+    transition: opacity 150ms ease-out, transform 190ms cubic-bezier(.2,.75,.25,1);
+  }
+}
+
+@media (max-width: 690px) {
+  .nav {
+    --nav-depth: 6px;
+    --nav-gutter: 8px;
+    inset-block-start: max(8px, env(safe-area-inset-top, 0px));
+    gap: 10px;
+    padding: 4px calc(var(--nav-depth) + 6px) calc(var(--nav-depth) + 6px) 10px;
+  }
+
+  .rail {
+    gap: 0;
+    padding-inline: 4px;
+  }
+
+  .nav .rail a,
+  .nav .top {
+    font-size: .8rem;
+    gap: 3px;
+    padding-inline: 5px;
+  }
+
+  .nav .top {
+    padding-inline: 9px;
+  }
+}
+
+
+@media (max-width: 430px) {
+  .nav {
+    gap: 8px;
+    padding-inline-end: calc(var(--nav-depth) + 4px);
+  }
+
+  .rail {
+    padding-inline: 3px;
+  }
+
+  .nav .rail a {
+    padding-inline: 3px;
+  }
+
+  .nav .top {
+    padding-inline: 7px;
+  }
+}
+
+/* Prefer a balanced 3 + 2 link rail at normal small-phone text sizes.
+ * Enlarged text can wrap onto further rows without truncation. */
+@media (max-width: 380px) {
+  .rail {
+    max-inline-size: min(100%, 225px);
+  }
+}
