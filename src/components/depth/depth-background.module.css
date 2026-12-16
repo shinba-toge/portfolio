@@ -40,8 +40,8 @@
   --depth-y: -70px;
 }
 
-/* A: broad paper planes at staggered distances; leave the copy in white
- * space. The separate foreground component carries the blurred C facets. */
+/* Broad paper planes at staggered distances; leave the copy in white
+ * space. The separate foreground component carries the blurred facets. */
 .hero .far {
   --depth-x: 12px;
   --depth-y: 100px;
@@ -467,7 +467,7 @@
   );
 }
 
-/* C: a subtle hard offset follows the folded paper edge, not a loud stripe.
+/* A subtle hard offset follows the folded paper edge, not a loud stripe.
  * The deeper end has a 3px shadow; the long, quiet segment has 2px. */
 .chapterEdge {
   background: var(--chapter-shadow-color);

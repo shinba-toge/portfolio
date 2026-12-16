@@ -1,7 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import Home from "@/app/page";
-import { ProjectPreview } from "@/components/projects/project-preview";
 import { projects } from "@/data/portfolio";
 
 describe("portfolio landmarks", () => {
@@ -242,15 +241,5 @@ describe("portfolio landmarks", () => {
       screen.getByRole("heading", { name: "More to build." }),
     ).toBeVisible();
     expect(screen.getByText("まだまだ、つくりたいものがある。")).toBeVisible();
-  });
-});
-
-describe("illustrative operations preview", () => {
-  it("retains distinct status labels without a uniform green indicator", () => {
-    const { container } = render(<ProjectPreview project={projects[2]} />);
-    expect(screen.getAllByText("Approved")).toHaveLength(2);
-    expect(screen.getByText("Pending")).toBeVisible();
-    expect(screen.getByText("Review")).toBeVisible();
-    expect(container.querySelector(".status-dot")).toBeNull();
   });
 });

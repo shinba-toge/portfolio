@@ -48,7 +48,6 @@ function setStudioEnvironment(scene: THREE.Scene, environment: THREE.Texture | n
   scene.environmentIntensity = intensity;
 }
 
-/** One shared photographic HDR rig for an equal visual comparison of silhouettes. */
 function StudioEnvironment() {
   const renderer = useThree((state) => state.gl);
   const scene = useThree((state) => state.scene);

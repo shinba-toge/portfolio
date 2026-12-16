@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { engineeringSteps, projects } from "@/data/portfolio";
+import { projects } from "@/data/portfolio";
 
 describe("portfolio content", () => {
   it("contains the three approved independent concept projects", () => {
@@ -9,8 +9,5 @@ describe("portfolio content", () => {
       "AI Workflow Studio",
       "Operations Desk",
     ]);
-  });
-  it("contains four engineering stages", () => {
-    expect(engineeringSteps).toHaveLength(4);
   });
 });

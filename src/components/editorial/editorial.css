@@ -1,4 +1,3 @@
-/* Approved editorial direction, scoped to the active portfolio. */
 .editorial {
   --navy: #142238;
   --blue: #245cb0;
@@ -116,7 +115,7 @@ html:has(.editorial) {
   overflow-wrap: anywhere;
 }
 
-/* Graphic extrusion: reuse the approved Hero's continuous diagonal edge
+/* Graphic extrusion: reuse the hero's continuous diagonal edge
  * throughout raised interface surfaces, with depth proportional to size. */
 .editorial .site-header .logo {
   gap: 18px;
@@ -338,20 +337,6 @@ html:has(.editorial) {
   outline-offset: -4px;
 }
 
-.editorial .gesture-label {
-  position: absolute;
-  left: 5%;
-  bottom: 7%;
-  padding: 5px 8px;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid var(--line);
-  font-size: 0.7rem;
-  color: var(--muted);
-  font-weight: 720;
-  letter-spacing: 0.035em;
-  pointer-events: none;
-}
-
 .editorial .hero-copy {
   position: absolute;
   top: 25%;
@@ -516,26 +501,6 @@ html:has(.editorial) {
   font-weight: 650;
 }
 
-.editorial .hero-status {
-  font-size: 0.65rem;
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  color: var(--muted);
-  margin-right: 5px;
-}
-
-.editorial .hero-status i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #b6c1d2;
-}
-
-.editorial .hero-status i[data-ready="true"] {
-  background: #39806b;
-}
-
 .editorial .hero-near {
   position: absolute;
   inset: 0;
@@ -634,14 +599,6 @@ html:has(.editorial) {
 
 .editorial .story-copy {
   min-width: 0;
-}
-
-.editorial .side-label {
-  font-size: 0.75rem;
-  font-weight: 670;
-  letter-spacing: 0.02em;
-  color: var(--muted);
-  margin: 0 0 17px;
 }
 
 .editorial .story-copy h2 {
@@ -1056,11 +1013,6 @@ html:has(.editorial) {
   .editorial .orbit-area {
     inset: 0 2%;
   }
-  .editorial .gesture-label {
-    font-size: 0.59rem;
-    bottom: 7%;
-    left: 4%;
-  }
   .editorial .hero-actions {
     top: 2.3%;
     right: 5%;
@@ -1070,9 +1022,6 @@ html:has(.editorial) {
     font-size: 0.62rem;
     min-height: 28px;
     padding: 4px 6px;
-  }
-  .editorial .hero-status {
-    font-size: 0.58rem;
   }
   .editorial .hero-projects {
     bottom: 5%;
@@ -1201,7 +1150,6 @@ html:has(.editorial) {
   }
 }
 
-/* Keep the new editorial canvas independent of retained original showcase rules. */
 .editorial .site-header {
   width: 100%;
   margin-inline: 0;

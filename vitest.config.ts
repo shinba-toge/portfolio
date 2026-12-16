@@ -14,12 +14,6 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: [
-        "src/components/projects/project-showcase.tsx",
-        "src/components/engineering-section.tsx",
-        "src/hooks/use-project-transition.ts",
-        "src/hooks/use-parallax.ts",
-        "src/hooks/use-hero-visibility.ts",
-        "src/lib/wrap-index.ts",
         "src/components/crown/orbit.ts",
         "src/components/crown/portfolio-hero.tsx",
         "src/components/crown/hero-motion.ts",

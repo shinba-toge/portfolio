@@ -1,4 +1,4 @@
-/* C: out-of-focus foreground facets, isolated from every interactive surface.
+/* Out-of-focus foreground facets, isolated from every interactive surface.
  * The windows keep the moving shards away from copy, the deck and scroll cue. */
 .foreground {
   position: absolute;
