@@ -926,6 +926,13 @@ html:has(.editorial) {
   color: var(--muted);
 }
 
+/* Keeps "Back to top" clear of the mascot in the corner. */
+@media (min-width: 691px) {
+  .editorial .site-footer {
+    padding-right: max(5vw, 184px);
+  }
+}
+
 @media (max-width: 850px) {
   .editorial .hero-copy h1 {
     font-size: clamp(3.6rem, 8.6cqw, 6rem);

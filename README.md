@@ -1,9 +1,10 @@
-<a href="https://portfolio.togeworks.workers.dev"><img src="docs/readme/hero.webp" alt="ポートフォリオの PC とスマートフォンの画面。見出しは「面倒を、仕組みに。」" width="100%"></a>
+<a href="https://portfolio.togeworks.workers.dev"><img src="docs/readme/hero.webp" alt="ポートフォリオの PC とスマートフォンの画面と、案内役の青いキャラ。見出しは「面倒を、仕組みに。」" width="100%"></a>
 
 # SHIMBA TOGE Portfolio
 
 Web・モバイルの業務アプリを、要件の整理から設計、実装、公開まで引き受けています。
 このリポジトリは、その進め方と 3 つのデモを紹介するポートフォリオサイトのソースコードです。
+サイトの右下にいるキャラに聞くと、AI チャットボットや RAG をどう設計するかも答えます（[設計の説明](#右下のチャットの設計)）。
 
 **[サイトを見る](https://portfolio.togeworks.workers.dev)** ・ **[相談する（togeworks@gmail.com）](mailto:togeworks@gmail.com)**
 
@@ -84,15 +85,46 @@ flowchart TD
     D -->|途中で失敗| E
 ```
 
-### 品質の確かめ方
+## 右下のチャットの設計
+
+<img src="docs/readme/assistant.webp" alt="右下のキャラを押すと開くチャット。RAG の設計を、短い図で答えている" width="100%">
+
+右下のキャラを押すと、チャットボットや RAG をどう設計するかを答えます。いまは AI につながず、用意した回答を返しています。
+
+**あとから AI につなげられる形**
+
+- 選んだこと: 画面と「答えを返す部分」を分ける
+- 理由: AI のサーバーの URL を `NEXT_PUBLIC_ASSISTANT_API_URL` に設定すれば、画面を変えずに AI の答えを表示できる
+
+**質問のしかた**
+
+- 選んだこと: いまは質問をボタンで選ぶ形だけにし、AI につないだときに入力欄を出す
+- 理由: 自由に入力できると、用意した回答では答えられない質問が来る
+
+**キャラの描画**
+
+- 選んだこと: 3D は動くときだけ描き、GPU が使えない環境では静止画にする
+- 理由: 読むことの邪魔をせず、電池も使わない
+
+```mermaid
+flowchart LR
+    A["チャットの画面"] --> B{"答えを返す部分"}
+    B -->|いま| C["用意した回答"]
+    B -.->|URL を設定| D["サーバー<br>鍵の管理、入力の確認、回数の上限"]
+    D -.-> E["AI"]
+```
+
+実線が、いま動いている部分です。点線の接続は、仮のサーバーを使ったテストで確かめています。
+
+## 品質の確かめ方
 
 | 検査 | 結果（2026年12月16日） |
 | --- | ---: |
-| 単体テスト | 66 件成功 |
-| 実際のブラウザでの操作テスト | 32 件成功 |
+| 単体テスト | 96 件成功 |
+| 実際のブラウザでの操作テスト | 48 件成功 |
 | 型チェック、lint、ビルド | 成功 |
 
-### 使った技術
+## 使った技術
 
 Next.js 16 / React 19 / TypeScript / Three.js（React Three Fiber）/ Vitest / Playwright / Cloudflare Workers（静的配信）
 
@@ -121,4 +153,4 @@ npm run build:static             # out/ に静的ファイルを書き出す
 
 ## 素材
 
-図版（`public/art/comic/`）は、このサイトのために AI で生成した画像です。技術ロゴの出典とライセンスは [docs/tech-icons.md](docs/tech-icons.md) にあります。各ロゴの商標は、それぞれの権利者に帰属します。
+図版（`public/art/comic/`）は、このサイトのために AI で生成した画像です。右下のキャラは、コードで作った自作の 3D です。技術ロゴの出典とライセンスは [docs/tech-icons.md](docs/tech-icons.md) にあります。各ロゴの商標は、それぞれの権利者に帰属します。

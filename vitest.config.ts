@@ -14,6 +14,13 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: [
+        "src/components/assistant/answer-source.ts",
+        "src/components/assistant/answer.tsx",
+        "src/components/assistant/assistant.tsx",
+        "src/components/assistant/design-dialog.tsx",
+        "src/components/assistant/mascot-figure.tsx",
+        "src/components/assistant/mascot-rig.ts",
+        "src/components/assistant/use-conversation.ts",
         "src/components/crown/orbit.ts",
         "src/components/crown/portfolio-hero.tsx",
         "src/components/crown/hero-motion.ts",

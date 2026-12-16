@@ -265,7 +265,7 @@ test("CROWN renders, continues inertial rotation after a quick drag, and can be 
   await page.goto("/");
   const surface = page.getByRole("button", { name: /クリスタルを回転/ });
   await expect(surface).toBeVisible({ timeout: 30000 });
-  await expect(page.locator("canvas")).toHaveCount(1);
+  await expect(page.getByTestId("study-canvas").locator("canvas")).toHaveCount(1);
   await page.mouse.move(5, 5);
   await expect(page.locator(".hero-actions")).toBeHidden();
   await surface.hover();
@@ -1149,10 +1149,10 @@ test("single-tap angle buttons rotate CROWN and the scene sleeps after the art l
     await surface.tap();
     await expect(p.locator(".hero-actions")).toBeVisible();
     await p.getByRole("button", { name: "正面へ" }).tap();
-    const before = await p.locator("canvas").screenshot();
+    const before = await p.getByTestId("study-canvas").locator("canvas").screenshot();
     await p.getByRole("button", { name: "上に回転", exact: true }).tap();
     await p.waitForTimeout(250);
-    const after = await p.locator("canvas").screenshot();
+    const after = await p.getByTestId("study-canvas").locator("canvas").screenshot();
     expect(Buffer.compare(before, after)).not.toBe(0);
     await p.getByRole("button", { name: "再生", exact: true }).tap();
     await expect(art).toHaveAttribute("data-crown-active", "true");

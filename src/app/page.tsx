@@ -1,3 +1,4 @@
+import { Assistant } from "@/components/assistant/assistant";
 import { DepthMotionController } from "@/components/depth/depth-motion-controller";
 import { PortfolioHero } from "@/components/crown/portfolio-hero";
 import { SectionNav } from "@/components/editorial/section-nav";
@@ -15,20 +16,23 @@ import "@/components/editorial/editorial.css";
 
 export default function Home() {
   return (
-    <div className="editorial" id="top" tabIndex={-1}>
-      <EditorialHeader />
-      <main>
-        <DepthMotionController />
-        <PortfolioHero />
-        <SectionNav />
-        <EngineeringStory />
-        <QualityStory />
-        <WorkGrid />
-        <AboutStory />
-        <EditorialContact />
-        <EditorialGithub />
-      </main>
-      <EditorialFooter />
-    </div>
+    <>
+      <div className="editorial" id="top" tabIndex={-1}>
+        <EditorialHeader />
+        <main>
+          <DepthMotionController />
+          <PortfolioHero />
+          <SectionNav />
+          <EngineeringStory />
+          <QualityStory />
+          <WorkGrid />
+          <AboutStory />
+          <EditorialContact />
+          <EditorialGithub />
+        </main>
+        <EditorialFooter />
+      </div>
+      <Assistant />
+    </>
   );
 }

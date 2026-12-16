@@ -1,0 +1,540 @@
+/* The mascot stands in the corner, then hops onto the panel it opens. */
+.assistant {
+  --navy: #142238;
+  --blue: #245cb0;
+  --muted: #4a5d76;
+  --ice: #eaf3fb;
+  --line: #cfdbea;
+  --edge: 16px;
+  --mascot-width: 148px;
+  --mascot-height: 163px;
+  --panel-width: 384px;
+  --panel-height: min(540px, 100dvh - 150px);
+  position: relative;
+  z-index: 40;
+  color: var(--navy);
+}
+
+.assistant button,
+.assistant input {
+  font: inherit;
+}
+
+.assistant :is(button, a, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.launcher,
+.mascot {
+  position: fixed;
+  right: var(--edge);
+  bottom: 4px;
+  width: var(--mascot-width);
+  height: var(--mascot-height);
+}
+
+.launcher {
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.mascot {
+  z-index: 3;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  transition: transform 0.6s cubic-bezier(0.3, 1.35, 0.45, 1);
+}
+
+.figure,
+.figure > img,
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas {
+  opacity: 0;
+}
+
+.figure[data-mascot="live"] > img {
+  visibility: hidden;
+}
+
+.figure[data-mascot="live"] > .canvas {
+  opacity: 1;
+}
+
+.assistant:not([data-corner="free"]) .launcher {
+  height: 68px;
+  bottom: 0;
+}
+
+.assistant:not([data-corner="free"]) .mascot {
+  transform: translateY(calc(var(--mascot-height) - 72px));
+}
+
+.assistant:not([data-corner="free"]) .launcher:is(:hover, :focus-visible) ~ .mascot {
+  transform: translateY(calc(var(--mascot-height) - 104px));
+}
+
+.bubble {
+  position: absolute;
+  right: calc(100% - 22px);
+  bottom: 84px;
+  padding: 7px 13px;
+  border: 1px solid var(--navy);
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--blue);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: skewX(-5deg);
+}
+
+.assistant:not([data-corner="free"]) .bubble {
+  bottom: 18px;
+}
+
+.assistant[data-corner="footer"] .bubble,
+.assistant[data-visited="true"] .launcher:not(:hover, :focus-visible) .bubble {
+  visibility: hidden;
+}
+
+.panel {
+  position: fixed;
+  z-index: 2;
+  right: calc(var(--edge) + 10px);
+  bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  width: var(--panel-width);
+  height: var(--panel-height);
+  border: 1px solid var(--navy);
+  background: #fff;
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0.3) skewX(-4deg);
+  transform-origin: 90% 100%;
+  transition:
+    transform 0.34s cubic-bezier(0.2, 1.1, 0.3, 1),
+    opacity 0.2s,
+    visibility 0.34s;
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1px -11px -11px -1px;
+  background: var(--blue);
+  clip-path: polygon(
+    0 calc(100% - 10px),
+    calc(100% - 10px) calc(100% - 10px),
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    10px 100%
+  );
+  pointer-events: none;
+}
+
+.assistant[data-open="true"] .panel {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  /* Visible at once, so focus can move in while it is still growing. */
+  transition:
+    transform 0.34s cubic-bezier(0.2, 1.1, 0.3, 1),
+    opacity 0.2s;
+}
+
+.assistant[data-open="true"] .mascot {
+  transform: translate(
+      calc(var(--mascot-width) - var(--panel-width) + 8px),
+      calc(0px - var(--panel-height) - 10px)
+    )
+    scale(0.72);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px 11px 16px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.header p {
+  margin: 0;
+  color: #c9d8ec;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.header button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #5d7397;
+  background: none;
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.header button:focus-visible {
+  outline-color: #fff;
+}
+
+.log {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 16px 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #f5f8fd;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.log:focus-visible {
+  outline-offset: -3px;
+}
+
+.text {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.choices {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.choices button,
+.followUps button,
+.more {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--blue);
+  background: #fff;
+  color: var(--navy);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: start;
+}
+
+.choices button:disabled,
+.followUps button:disabled {
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: default;
+}
+
+.exchange {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.question {
+  justify-self: end;
+  max-width: 88%;
+  margin: 0;
+  padding: 8px 13px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+}
+
+.answer {
+  display: grid;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.waiting {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 14px;
+}
+
+.waiting i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: waiting 0.9s infinite alternate;
+}
+
+.waiting i:nth-of-type(2) {
+  animation-delay: 0.2s;
+}
+
+.waiting i:nth-of-type(3) {
+  animation-delay: 0.4s;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  display: grid;
+  padding: 0 0 12px 36px;
+  counter-increment: step;
+}
+
+.steps li:last-child {
+  padding-bottom: 0;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 1px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 25px;
+  bottom: -1px;
+  left: 11px;
+  border-left: 2px solid #b9cdea;
+}
+
+.steps span,
+.links span {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.links {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: grid;
+  align-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-left: 4px solid var(--blue);
+  background: var(--ice);
+  color: var(--navy);
+}
+
+.links strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.more {
+  justify-self: start;
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #fff;
+}
+
+.followUps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.followUps button {
+  padding-inline: 11px;
+  font-size: 0.8125rem;
+}
+
+.form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #6d819d;
+  border-radius: 0;
+  font-size: 1rem;
+}
+
+.form button {
+  min-width: 64px;
+  border: 0;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .choices button:not(:disabled):hover,
+  .followUps button:not(:disabled):hover {
+    background: var(--ice);
+  }
+
+  .more:hover {
+    background: var(--blue);
+  }
+}
+
+@media (max-width: 690px) {
+  .assistant {
+    --edge: 6px;
+    --mascot-width: 104px;
+    --mascot-height: 114px;
+    --panel-width: calc(100vw - 30px);
+    --panel-height: min(560px, 100dvh - 120px);
+  }
+
+  .panel {
+    right: 18px;
+    bottom: 16px;
+  }
+
+  .bubble {
+    right: calc(100% - 12px);
+    bottom: 56px;
+    font-size: 0.75rem;
+  }
+
+  .assistant:not([data-corner="free"]) .launcher {
+    height: 48px;
+  }
+
+  .assistant:not([data-corner="free"]) .mascot {
+    transform: translateY(calc(var(--mascot-height) - 52px));
+  }
+
+  .assistant:not([data-corner="free"]) .launcher:is(:hover, :focus-visible) ~ .mascot {
+    transform: translateY(calc(var(--mascot-height) - 72px));
+  }
+
+  .assistant:not([data-corner="free"]) .launcher .bubble {
+    visibility: hidden;
+  }
+
+  .assistant[data-open="true"] .mascot {
+    transform: translate(calc(var(--mascot-width) - 100vw + 18px), calc(0px - var(--panel-height) - 6px)) scale(0.9);
+  }
+}
+
+/* Phones on their side and strong zoom: the answer gets the whole height. */
+@media (max-height: 560px) {
+  .assistant {
+    --panel-height: calc(100dvh - 22px);
+  }
+
+  .panel {
+    bottom: 14px;
+  }
+
+  .assistant[data-open="true"] .mascot {
+    visibility: hidden;
+  }
+
+  .header {
+    padding-block: 4px;
+  }
+
+  .log {
+    padding-block: 10px;
+  }
+
+  .followUps {
+    flex-wrap: nowrap;
+    padding-block: 6px;
+    overflow-x: auto;
+  }
+
+  .followUps button {
+    flex: none;
+  }
+
+  .followUps button:focus-visible {
+    outline-offset: -3px !important;
+  }
+
+  .form {
+    padding-block: 6px;
+  }
+}
+
+@keyframes waiting {
+  to {
+    opacity: 0.25;
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot,
+  .assistant .panel {
+    transition: none;
+  }
+
+  .waiting i {
+    animation: none;
+  }
+}
+
+@media print {
+  .assistant {
+    display: none;
+  }
+}
