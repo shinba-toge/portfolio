@@ -12,16 +12,16 @@ vi.mock("@/components/assistant/mascot-canvas", () => ({
   },
 }));
 
-function stubRenderer(name: string) {
-  const context = { RENDERER: 1, getExtension: () => null, getParameter: () => name };
-  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(context as never);
-}
+const gpu = vi.hoisted(() => ({ available: true }));
+vi.mock("@/components/has-gpu", () => ({ hasGpu: () => gpu.available }));
 
 const figure = (container: HTMLElement) => container.querySelector("[data-mascot]");
 const cue = { mood: "idle" } as const;
 
 describe("mascot figure", () => {
-  beforeEach(() => stubRenderer("ANGLE (Apple, ANGLE Metal Renderer: Apple M3)"));
+  beforeEach(() => {
+    gpu.available = true;
+  });
 
   it("shows the still picture until the live figure has drawn, and again if WebGL is lost", async () => {
     const { container } = render(<MascotFigure cue={cue} still={false} />);
@@ -53,7 +53,7 @@ describe("mascot figure", () => {
   });
 
   it("never loads the live figure on a CPU renderer", async () => {
-    stubRenderer("ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)))");
+    gpu.available = false;
     const { container } = render(<MascotFigure cue={cue} still={false} />);
     await new Promise((resolve) => setTimeout(resolve, 1400));
     expect(screen.queryByTestId("canvas")).not.toBeInTheDocument();

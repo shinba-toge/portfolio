@@ -257,7 +257,7 @@ test("reduced motion exposes the final composition and narrow layouts remain scr
   }
 });
 
-test("CROWN renders, continues inertial rotation after a quick drag, and can be stopped", async ({
+test("CROWN renders, continues inertial rotation after a quick drag, and can be stopped", { tag: "@gpu" }, async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1200, height: 900 });
@@ -361,6 +361,17 @@ test("WebGL is optional and an unavailable scene still has a usable portfolio", 
   } finally {
     await b.close();
   }
+});
+
+test("a CPU renderer keeps the still crystal and never loads the 3D scene", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await expect(page.getByText("静止画表示", { exact: true })).toBeAttached();
+  await expect(page.getByTestId("crown-poster")).toBeVisible();
+  await expect(page.getByTestId("study-canvas")).toHaveCount(0);
 });
 
 test("planned demo cards navigate to the corresponding work and disclose design notes", async ({
@@ -1124,7 +1135,7 @@ test("opaque comic cutouts keep moving without showing their background through 
   }
 });
 
-test("single-tap angle buttons rotate CROWN and the scene sleeps after the art leaves view", async ({
+test("single-tap angle buttons rotate CROWN and the scene sleeps after the art leaves view", { tag: "@gpu" }, async ({
   browser,
 }) => {
   const context = await browser.newContext({

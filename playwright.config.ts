@@ -5,6 +5,9 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error("PORTFOLIO_TEST_PORT must be a valid port number");
 }
 
+const executablePath = process.env.PLAYWRIGHT_CHROME_PATH;
+const gpuBackend =
+  { darwin: "metal", win32: "d3d11" }[process.platform as string] ?? "gl";
 const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
@@ -22,11 +25,19 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
+      grepInvert: /@gpu/,
       use: {
         ...devices["Desktop Chrome"],
-        launchOptions: process.env.PLAYWRIGHT_CHROME_PATH
-          ? { executablePath: process.env.PLAYWRIGHT_CHROME_PATH }
-          : undefined,
+        launchOptions: { executablePath, args: ["--use-angle=swiftshader"] },
+      },
+    },
+    {
+      // The crystal only moves on a GPU.
+      name: "gpu",
+      grep: /@gpu/,
+      use: {
+        ...devices["Desktop Chrome"],
+        launchOptions: { executablePath, args: [`--use-angle=${gpuBackend}`] },
       },
     },
   ],

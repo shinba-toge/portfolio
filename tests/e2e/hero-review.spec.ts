@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("the CROWN controls stay open across native keyboard focus, with a persistent playback affordance", async ({
+test("the CROWN controls stay open across native keyboard focus, with a persistent playback affordance", { tag: "@gpu" }, async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -45,7 +45,7 @@ test("the CROWN controls stay open across native keyboard focus, with a persiste
   await expect(auxiliary).toBeHidden();
 });
 
-test("touch and reduced motion retain contextual rotation controls without displaying an unavailable playback affordance", async ({
+test("touch and reduced motion retain contextual rotation controls without displaying an unavailable playback affordance", { tag: "@gpu" }, async ({
   browser,
   baseURL,
 }) => {

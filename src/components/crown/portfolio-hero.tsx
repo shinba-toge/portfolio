@@ -15,6 +15,7 @@ import {
   DepthBackground,
   depthSectionClass,
 } from "@/components/depth/depth-background";
+import { hasGpu } from "@/components/has-gpu";
 import type { CrownCanvasProps } from "./crown-canvas";
 import { HeroDepthForeground } from "./hero-depth-foreground";
 import { useHeroMotion } from "./hero-motion";
@@ -22,10 +23,16 @@ import { useCrystalOrbit } from "./orbit";
 import { projects } from "@/data/portfolio";
 import styles from "./hero-refinement.module.css";
 
+function CrownUnavailable({ onUnavailable }: CrownCanvasProps) {
+  useEffect(onUnavailable, [onUnavailable]);
+  return null;
+}
+
 // The poster and all portfolio content are prerendered. Three.js is loaded
-// only on the client, in a separate chunk, and may fail without losing the hero.
+// only on a client with a GPU, in a separate chunk, and may fail without losing the hero.
 const CrownCanvas = dynamic<CrownCanvasProps>(
-  () => import("./crown-canvas").then((module) => module.CrownCanvas),
+  async () =>
+    hasGpu() ? (await import("./crown-canvas")).CrownCanvas : CrownUnavailable,
   { ssr: false },
 );
 

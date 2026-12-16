@@ -29,6 +29,7 @@ export default defineConfig({
         "src/components/depth/depth-motion.ts",
         "src/components/depth/depth-motion-controller.tsx",
         "src/components/editorial/section-nav.tsx",
+        "src/components/has-gpu.ts",
       ],
       reporter: ["text", "html", "json-summary"],
       thresholds: {

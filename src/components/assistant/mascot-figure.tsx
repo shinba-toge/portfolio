@@ -3,6 +3,7 @@
 import { Component, useCallback, useEffect, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import { hasGpu } from "@/components/has-gpu";
 import type { MascotCanvasProps, MascotCue } from "./mascot-canvas";
 import styles from "./assistant.module.css";
 
@@ -10,18 +11,6 @@ const MascotCanvas = dynamic<MascotCanvasProps>(
   () => import("./mascot-canvas").then((module) => module.MascotCanvas),
   { ssr: false },
 );
-
-const SOFTWARE_RENDERER = /swiftshader|llvmpipe|softpipe|software|basic render/i;
-
-/** Compiling the fur on a CPU renderer freezes the page, so ask before loading it. */
-function hasGpu() {
-  const gl = document.createElement("canvas").getContext("webgl2");
-  if (!gl) return false;
-  const info = gl.getExtension("WEBGL_debug_renderer_info");
-  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
-  gl.getExtension("WEBGL_lose_context")?.loseContext();
-  return !SOFTWARE_RENDERER.test(name);
-}
 
 class FigureBoundary extends Component<{ children: ReactNode; onUnavailable: () => void }, { failed: boolean }> {
   state = { failed: false };
