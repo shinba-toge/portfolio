@@ -24,16 +24,46 @@ type Corner = "free" | "ducked" | "away";
 const EDGE = 4;
 const PRESSABLE = 'main :is(a[href], button, summary, [role="button"], input, select, textarea), .site-footer a[href]';
 
+const HIDING = { free: 0, ducked: 1, away: 2 } as const;
+const RISE_AFTER_SCROLL_MS = 500;
+
 const shown = (element: Element) =>
   element.checkVisibility?.({ visibilityProperty: true, opacityProperty: true }) ?? true;
 
-/** The mascot steps down while something to press passes under it, and away while even that would cover it. */
+/**
+ * The mascot steps down at once while something to press passes under it, and away while even that would cover it.
+ * It comes back up only once scrolling has rested, so a page full of links does not make it bob.
+ */
 function useCorner(standing: RefObject<HTMLElement | null>, ducked: RefObject<HTMLElement | null>, visited: boolean) {
   const [corner, setCorner] = useState<Corner>("away");
+  const applied = useRef<Corner>("away");
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
     let observers: IntersectionObserver[] = [];
     let frame = 0;
+    let rise = 0;
+    let lastScroll = -Infinity;
+    let wanted = applied.current;
+
+    const apply = (next: Corner) => {
+      applied.current = next;
+      setCorner(next);
+    };
+    const settle = () => {
+      clearTimeout(rise);
+      const wait = lastScroll + RISE_AFTER_SCROLL_MS - performance.now();
+      if (wait > 0) rise = window.setTimeout(settle, wait);
+      else apply(wanted);
+    };
+    const want = (next: Corner) => {
+      wanted = next;
+      if (HIDING[next] < HIDING[applied.current]) return settle();
+      clearTimeout(rise);
+      if (next !== applied.current) apply(next);
+    };
+    const scrolled = () => {
+      lastScroll = performance.now();
+    };
 
     const watch = () => {
       observers.forEach((observer) => observer.disconnect());
@@ -41,7 +71,7 @@ function useCorner(standing: RefObject<HTMLElement | null>, ducked: RefObject<HT
       const { clientWidth, clientHeight } = document.documentElement;
       const covered = { standing: [] as Set<Element>[], ducked: [] as Set<Element>[] };
       const any = (sets: Set<Element>[]) => sets.some((set) => set.size > 0);
-      const update = () => setCorner(any(covered.ducked) ? "away" : any(covered.standing) ? "ducked" : "free");
+      const update = () => want(any(covered.ducked) ? "away" : any(covered.standing) ? "ducked" : "free");
       observers = (["standing", "ducked"] as const).flatMap((pose) => {
         const zone = (pose === "standing" ? standing : ducked).current;
         const boxes = zone ? [zone, ...zone.children].map((element) => element.getBoundingClientRect()) : [];
@@ -70,12 +100,15 @@ function useCorner(standing: RefObject<HTMLElement | null>, ducked: RefObject<HT
       frame = requestAnimationFrame(watch);
     };
     watch();
+    window.addEventListener("scroll", scrolled, { passive: true });
     window.addEventListener("resize", rewatch);
     const added = new MutationObserver(rewatch);
     const main = document.querySelector("main");
     if (main) added.observe(main, { childList: true, subtree: true });
     return () => {
       cancelAnimationFrame(frame);
+      clearTimeout(rise);
+      window.removeEventListener("scroll", scrolled);
       added.disconnect();
       window.removeEventListener("resize", rewatch);
       observers.forEach((observer) => observer.disconnect());

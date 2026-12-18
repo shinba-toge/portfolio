@@ -82,36 +82,101 @@ for (const [width, height] of [[1440, 900], [1280, 720], [1024, 768], [768, 1024
     await page.goto("/");
     const corner = page.locator("[data-corner]");
     const end = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
-    const covered: string[] = [];
+    const covered = () =>
+      page.evaluate(() => {
+        const root = document.querySelector("[data-corner]")!;
+        const seen = (element: Element) => element.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+        const mascot = [...root.querySelectorAll("button, button .bubble, [data-mascot]")]
+          .filter(seen)
+          .map((element) => element.getBoundingClientRect());
+        return [...document.querySelectorAll('main :is(a[href], button, summary, [role="button"]), .site-footer a[href]')]
+          .filter(seen)
+          .filter((element) => {
+            const box = element.getBoundingClientRect();
+            return mascot.some((part) =>
+              Math.min(box.right, part.right) - Math.max(box.left, part.left) > 4 &&
+              Math.min(box.bottom, part.bottom, innerHeight) - Math.max(box.top, part.top) > 4,
+            );
+          })
+          .map((element) => `${scrollY}: ${element.textContent?.trim().slice(0, 30)}`);
+      });
     const corners = new Set<string | null>();
-    for (let y = 0; y <= end + 120; y += 120) {
-      const before = await corner.getAttribute("data-corner");
-      await page.evaluate((top) => scrollTo(0, top), y);
-      await page.waitForTimeout(100);
-      if ((await corner.getAttribute("data-corner")) !== before) await page.waitForTimeout(700);
-      corners.add(await corner.getAttribute("data-corner"));
-      covered.push(
-        ...(await page.evaluate(() => {
-          const root = document.querySelector("[data-corner]")!;
-          const seen = (element: Element) => element.checkVisibility({ visibilityProperty: true, opacityProperty: true });
-          const mascot = [...root.querySelectorAll("button, button .bubble, [data-mascot]")]
-            .filter(seen)
-            .map((element) => element.getBoundingClientRect());
-          return [...document.querySelectorAll('main :is(a[href], button, summary, [role="button"]), .site-footer a[href]')]
-            .filter(seen)
-            .filter((element) => {
-              const box = element.getBoundingClientRect();
-              return mascot.some((part) =>
-                Math.min(box.right, part.right) - Math.max(box.left, part.left) > 4 &&
-                Math.min(box.bottom, part.bottom, innerHeight) - Math.max(box.top, part.top) > 4,
-              );
-            })
-            .map((element) => `${scrollY}: ${element.textContent?.trim().slice(0, 30)}`);
-        })),
-      );
+    // First a steady scroll, then stops long enough for the mascot to come back up.
+    for (const [stride, rest] of [[120, 100], [480, 800]] as const) {
+      for (let y = 0; y <= end + stride; y += stride) {
+        await page.evaluate((top) => scrollTo(0, top), y);
+        await page.waitForTimeout(rest);
+        await expect.poll(covered, { timeout: 1_000 }).toEqual([]);
+        if (rest > 500) corners.add(await corner.getAttribute("data-corner"));
+      }
     }
-    expect(covered).toEqual([]);
     expect(corners).toContain("free");
+  });
+}
+
+for (const [width, height] of [[1280, 720], [390, 844]] as const) {
+  test(`while scrolling the mascot only hides, and comes back once scrolling rests at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const corner = page.locator("[data-corner]");
+    const rests: [number, string | null][] = [];
+    const end = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+    for (let y = 0; y <= end; y += 240) {
+      await page.evaluate((top) => scrollTo(0, top), y);
+      await page.waitForTimeout(800);
+      rests.push([y, await corner.getAttribute("data-corner")]);
+    }
+    // From a spot where it stands, across links, to the next spot where it stands.
+    const hidden = rests.findIndex(([, state], index) => state !== "free" && rests[index - 1]?.[1] === "free");
+    const start = rests[hidden - 1][0];
+    const stop = rests.slice(hidden).find(([, state]) => state === "free")![0];
+    await page.evaluate((top) => scrollTo(0, top), start);
+    await expect(corner).toHaveAttribute("data-corner", "free");
+
+    const run = await page.evaluate(async (target) => {
+      const root = document.querySelector("[data-corner]")!;
+      const hiding = { free: 0, ducked: 1, away: 2 } as Record<string, number>;
+      const changes: string[] = [];
+      let longestCover = 0;
+      let cover = 0;
+      new MutationObserver(() => changes.push(root.getAttribute("data-corner")!)).observe(root, { attributeFilter: ["data-corner"] });
+      const seen = (element: Element) => element.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+      const pressable = [...document.querySelectorAll('main :is(a[href], button, summary, [role="button"]), .site-footer a[href]')];
+      let before = root.getAttribute("data-corner")!;
+      let rises = 0;
+      while (scrollY < target) {
+        scrollBy(0, Math.min(20, target - scrollY));
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        const now = root.getAttribute("data-corner")!;
+        if (hiding[now] < hiding[before]) rises++;
+        before = now;
+        const mascot = [...root.querySelectorAll("button, button .bubble, [data-mascot]")].filter(seen).map((element) => element.getBoundingClientRect());
+        const covering = pressable.filter(seen).some((element) => {
+          const box = element.getBoundingClientRect();
+          return mascot.some((part) =>
+            Math.min(box.right, part.right) - Math.max(box.left, part.left) > 4 &&
+            Math.min(box.bottom, part.bottom, innerHeight) - Math.max(box.top, part.top) > 4,
+          );
+        });
+        cover = covering ? cover + 1 : 0;
+        longestCover = Math.max(longestCover, cover);
+      }
+      const stopped = performance.now();
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      const soon = root.getAttribute("data-corner");
+      while (root.getAttribute("data-corner") !== "free" && performance.now() - stopped < 2000) {
+        await new Promise((resolve) => setTimeout(resolve, 20));
+      }
+      return { rises, longestCover, hid: changes.some((value) => value !== "free"), soon, back: Math.round(performance.now() - stopped), last: root.getAttribute("data-corner") };
+    }, stop);
+
+    expect(run.hid).toBe(true);
+    expect(run.rises).toBe(0);
+    expect(run.longestCover).toBeLessThanOrEqual(3);
+    expect(run.soon).not.toBe("free");
+    expect(run.last).toBe("free");
+    expect(run.back).toBeGreaterThanOrEqual(450);
   });
 }
 
