@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const projectIds = ["scheduler", "workflow", "desk"] as const;
 const projectNames = [
@@ -348,13 +348,7 @@ test("WebGL is optional and an unavailable scene still has a usable portfolio", 
       timeout: 25000,
     });
     await expect(page.getByTestId("crown-poster")).toBeVisible();
-    expect(
-      await page
-        .getByTestId("crown-poster")
-        .evaluate(
-          (img: HTMLImageElement) => img.complete && img.naturalWidth > 0,
-        ),
-    ).toBe(true);
+    expect(await stillLoaded(page)).toBe(true);
     await expect(page.locator(".hero-actions")).toBeHidden();
     await page.getByRole("link", { name: "制作したデモを見る" }).click();
     await expect(page.locator("#works")).toBeInViewport();
@@ -363,16 +357,28 @@ test("WebGL is optional and an unavailable scene still has a usable portfolio", 
   }
 });
 
-test("a CPU renderer keeps the still crystal and never loads the 3D scene", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1200, height: 900 });
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  await expect(page.getByText("静止画表示", { exact: true })).toBeAttached();
-  await expect(page.getByTestId("crown-poster")).toBeVisible();
-  await expect(page.getByTestId("study-canvas")).toHaveCount(0);
-});
+const stillLoaded = (page: Page) =>
+  page.getByTestId("crown-poster").evaluate(async (still) => {
+    const url = getComputedStyle(still).backgroundImage.match(/url\("?(.+?)"?\)/)?.[1];
+    if (!url) return false;
+    const image = new Image();
+    image.src = url;
+    await image.decode().catch(() => {});
+    return image.naturalWidth > 0;
+  });
+
+for (const [width, still] of [[1200, "crown-poster-near"], [390, "crown-poster"]] as const) {
+  test(`a CPU renderer keeps the still crystal and never loads the 3D scene at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+    await expect(page.getByText("静止画表示", { exact: true })).toBeAttached();
+    await expect(page.getByTestId("crown-poster")).toBeVisible();
+    await expect(page.getByTestId("study-canvas")).toHaveCount(0);
+    await expect(page.getByTestId("crown-poster")).toHaveCSS("background-image", new RegExp(`${still}\\.webp`));
+    expect(await stillLoaded(page)).toBe(true);
+  });
+}
 
 test("planned demo cards navigate to the corresponding work and disclose design notes", async ({
   page,

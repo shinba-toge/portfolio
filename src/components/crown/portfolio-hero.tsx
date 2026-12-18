@@ -10,7 +10,6 @@ import {
   type ReactNode,
 } from "react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import {
   DepthBackground,
   depthSectionClass,
@@ -238,16 +237,7 @@ export function PortfolioHero() {
               data-layer="mid"
             >
               {!ready && (
-                <Image
-                  className="crown-poster"
-                  data-testid="crown-poster"
-                  src="/art/crown-composition.png"
-                  width={561}
-                  height={620}
-                  alt=""
-                  unoptimized
-                  preload
-                />
+                <div className="crown-poster" data-testid="crown-poster" />
               )}
               {status !== "fallback" && (
                 <ArtBoundary onUnavailable={onUnavailable}>

@@ -8,6 +8,7 @@
   --edge: 16px;
   --mascot-width: 148px;
   --mascot-height: 163px;
+  --peek: 72px;
   --panel-width: 384px;
   --panel-height: min(540px, 100dvh - 150px);
   position: relative;
@@ -70,17 +71,30 @@
   opacity: 1;
 }
 
-.assistant:not([data-corner="free"]) .launcher {
-  height: 68px;
+.zones {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.launcher[data-pose="ducked"] {
+  height: calc(var(--peek) + 4px);
   bottom: 0;
 }
 
-.assistant:not([data-corner="free"]) .mascot {
-  transform: translateY(calc(var(--mascot-height) - 72px));
+.assistant[data-corner="ducked"] .mascot {
+  transform: translateY(calc(var(--mascot-height) - var(--peek)));
 }
 
-.assistant:not([data-corner="free"]) .launcher:is(:hover, :focus-visible) ~ .mascot {
+.assistant[data-corner="ducked"] .launcher:is(:hover, :focus-visible) ~ .mascot {
   transform: translateY(calc(var(--mascot-height) - 104px));
+}
+
+.assistant[data-corner="away"] .launcher {
+  visibility: hidden;
+}
+
+.assistant[data-corner="away"] .mascot {
+  transform: translateY(calc(var(--mascot-height) + 8px));
 }
 
 .bubble {
@@ -97,13 +111,12 @@
   transform: skewX(-5deg);
 }
 
-.assistant:not([data-corner="free"]) .bubble {
+.launcher[data-pose="ducked"] .bubble {
   bottom: 18px;
 }
 
-.assistant[data-corner="footer"] .bubble,
 .assistant[data-visited="true"] .launcher:not(:hover, :focus-visible) .bubble {
-  visibility: hidden;
+  display: none;
 }
 
 .panel {
@@ -438,6 +451,7 @@
     --edge: 6px;
     --mascot-width: 104px;
     --mascot-height: 114px;
+    --peek: 52px;
     --panel-width: calc(100vw - 30px);
     --panel-height: min(560px, 100dvh - 120px);
   }
@@ -453,20 +467,12 @@
     font-size: 0.75rem;
   }
 
-  .assistant:not([data-corner="free"]) .launcher {
-    height: 48px;
-  }
-
-  .assistant:not([data-corner="free"]) .mascot {
-    transform: translateY(calc(var(--mascot-height) - 52px));
-  }
-
-  .assistant:not([data-corner="free"]) .launcher:is(:hover, :focus-visible) ~ .mascot {
+  .assistant[data-corner="ducked"] .launcher:is(:hover, :focus-visible) ~ .mascot {
     transform: translateY(calc(var(--mascot-height) - 72px));
   }
 
-  .assistant:not([data-corner="free"]) .launcher .bubble {
-    visibility: hidden;
+  .launcher[data-pose="ducked"] .bubble {
+    display: none;
   }
 
   .assistant[data-open="true"] .mascot {

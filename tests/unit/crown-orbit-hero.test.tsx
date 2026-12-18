@@ -236,10 +236,7 @@ describe("production Crown hero", () => {
     canvas.unavailable = true;
     render(<PortfolioHero />);
     await screen.findByText("静止画表示");
-    expect(screen.getByTestId("crown-poster")).toHaveAttribute(
-      "src",
-      "/art/crown-composition.png",
-    );
+    expect(screen.getByTestId("crown-poster")).toBeVisible();
     expect(
       screen.queryByRole("button", { name: /クリスタルを回転/ }),
     ).not.toBeInTheDocument();

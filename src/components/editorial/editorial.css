@@ -311,12 +311,15 @@ html:has(.editorial) {
   pointer-events: none !important;
 }
 
+/* The camera keeps the crystal's height fixed to the frame, so the still does too. */
 .editorial .crown-poster {
   position: absolute;
-  width: 100%;
-  height: 100%;
   inset: 0;
-  object-fit: contain;
+  background: url("/art/crown-poster.webp") center / auto 100% no-repeat;
+}
+
+.editorial .hero-art :is(.crown-poster, .study-canvas) {
+  mask-image: linear-gradient(to bottom, #000 86%, transparent);
 }
 
 .editorial .orbit-area {

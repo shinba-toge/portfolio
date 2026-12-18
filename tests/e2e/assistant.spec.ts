@@ -7,6 +7,18 @@ const expect = baseExpect.configure({ timeout });
 const launcher = (page: Page) => page.getByRole("button", { name: /チャットを開く/ });
 const panel = (page: Page) => page.getByRole("region", { name: "チャット", exact: true });
 
+/** On a phone the mascot hides while the Hero demo links sit in its corner, so scroll until it stands. */
+async function openChat(page: Page) {
+  await expect
+    .poll(async () => {
+      if (await launcher(page).isVisible()) return true;
+      await page.evaluate(() => scrollBy(0, 120));
+      return false;
+    })
+    .toBe(true);
+  await launcher(page).click();
+}
+
 async function ask(page: Page, question: string) {
   await panel(page).getByRole("button", { name: question }).first().click();
   await expect(panel(page).locator("[data-status]").last()).toHaveAttribute("data-status", "done");
@@ -25,7 +37,7 @@ for (const viewport of [
     });
     await page.setViewportSize(viewport);
     await page.goto("/");
-    await launcher(page).click();
+    await openChat(page);
     const opened: string[] = [];
     page.on("request", (request) => opened.push(`${request.method()} ${new URL(request.url()).pathname}`));
     await expect(panel(page)).toBeInViewport({ ratio: 1 });
@@ -63,22 +75,43 @@ test("the whole chat works from the keyboard and gives focus back", async ({ pag
   await expect(panel(page)).toBeHidden();
 });
 
-for (const [width, height] of [[1280, 720], [1280, 800], [1440, 900], [1024, 768]] as const) {
-  test(`the mascot leaves the Hero demo links and the footer link free at ${width}x${height}`, async ({ page }) => {
+for (const [width, height] of [[1440, 900], [1280, 720], [1024, 768], [768, 1024], [390, 844], [320, 640]] as const) {
+  test(`the mascot never covers anything to press from top to bottom at ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-    const reachable = (selector: string) =>
-      page.locator(selector).evaluateAll((links) =>
-        links.every((link) => {
-          const box = link.getBoundingClientRect();
-          return [0.1, 0.5, 0.9].every((part) => link.contains(document.elementFromPoint(box.left + box.width * part, box.top + box.height / 2)));
-        }),
+    const corner = page.locator("[data-corner]");
+    const end = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+    const covered: string[] = [];
+    const corners = new Set<string | null>();
+    for (let y = 0; y <= end + 120; y += 120) {
+      const before = await corner.getAttribute("data-corner");
+      await page.evaluate((top) => scrollTo(0, top), y);
+      await page.waitForTimeout(100);
+      if ((await corner.getAttribute("data-corner")) !== before) await page.waitForTimeout(700);
+      corners.add(await corner.getAttribute("data-corner"));
+      covered.push(
+        ...(await page.evaluate(() => {
+          const root = document.querySelector("[data-corner]")!;
+          const seen = (element: Element) => element.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+          const mascot = [...root.querySelectorAll("button, button .bubble, [data-mascot]")]
+            .filter(seen)
+            .map((element) => element.getBoundingClientRect());
+          return [...document.querySelectorAll('main :is(a[href], button, summary, [role="button"]), .site-footer a[href]')]
+            .filter(seen)
+            .filter((element) => {
+              const box = element.getBoundingClientRect();
+              return mascot.some((part) =>
+                Math.min(box.right, part.right) - Math.max(box.left, part.left) > 4 &&
+                Math.min(box.bottom, part.bottom, innerHeight) - Math.max(box.top, part.top) > 4,
+              );
+            })
+            .map((element) => `${scrollY}: ${element.textContent?.trim().slice(0, 30)}`);
+        })),
       );
-    await expect(launcher(page)).toBeVisible();
-    expect(await reachable(".hero-projects > a")).toBe(true);
-    await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
-    await expect(page.locator("[data-corner]")).toHaveAttribute("data-corner", "footer");
-    await expect.poll(() => reachable(".site-footer > a:last-child"), { timeout }).toBe(true);
+    }
+    expect(covered).toEqual([]);
+    expect(corners).toContain("free");
   });
 }
 
@@ -89,7 +122,7 @@ test("reduced motion keeps the still mascot and a missing WebGL does not affect 
     HTMLCanvasElement.prototype.getContext = () => null;
   });
   await page.goto("/");
-  await launcher(page).click();
+  await openChat(page);
   await ask(page, "どんな仕事を頼める？");
   await expect(page.locator("[data-mascot]")).toHaveAttribute("data-mascot", "still");
   await expect(page.locator("[data-mascot] img")).toBeVisible();
@@ -100,7 +133,7 @@ for (const [width, height] of [[844, 390], [640, 360], [320, 256]] as const) {
   test(`an answer stays readable on a short ${width}x${height} screen`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/");
-    await launcher(page).click();
+    await openChat(page);
     await ask(page, "チャットボットはどう作る？");
     const log = await page.getByRole("log", { name: "会話" }).boundingBox();
     expect(log!.height).toBeGreaterThanOrEqual(100);
@@ -123,13 +156,33 @@ test("the full design scrolls from the keyboard and leaves the page in place", a
   await expect(page.getByRole("button", { name: "設計を詳しく見る" })).toBeFocused();
 });
 
-for (const [width, height] of [[768, 1024], [390, 844]] as const) {
-  test(`the mascot ducks while the mail and GitHub links are on screen at ${width}x${height}`, async ({ page }) => {
-    await page.setViewportSize({ width, height });
-    await page.goto("/");
-    for (const link of [page.getByRole("link", { name: /メールを送る/ }), page.getByRole("link", { name: /GitHubを見る/ })]) {
-      await link.evaluate((element) => scrollTo(0, element.getBoundingClientRect().bottom + scrollY - innerHeight + 90));
-      await expect(page.locator("[data-corner]")).not.toHaveAttribute("data-corner", "free");
+test("closing the chat where the mascot would hide still gives focus back to it", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const corner = page.locator("[data-corner]");
+  const hidden = await corner.evaluate(async (root) => {
+    for (let top = 0; top < document.documentElement.scrollHeight; top += 40) {
+      scrollTo(0, top);
+      await new Promise((resolve) => setTimeout(resolve, 80));
+      if (root.getAttribute("data-corner") === "away" && top > 0) return top;
     }
+    return -1;
   });
-}
+  expect(hidden).toBeGreaterThan(0);
+  await page.evaluate(() => scrollTo(0, 0));
+  await openChat(page);
+  await page.evaluate((top) => scrollTo(0, top), hidden);
+  await page.keyboard.press("Escape");
+  await expect(launcher(page)).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("[data-corner]")).toHaveAttribute("data-corner", "away");
+});
+
+test("before the page script runs, the mascot covers no Hero link on a phone", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(baseURL!);
+  await expect(launcher(page)).toBeHidden();
+  await context.close();
+});

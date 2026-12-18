@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type RefObject } from "react";
 import { openingTopics, topics, type DesignId, type TopicId } from "@/data/assistant";
 import { Answer } from "./answer";
 import { defaultSource, type AnswerSource } from "./answer-source";
@@ -18,26 +18,69 @@ function subscribeReduced(notify: () => void) {
   return () => query?.removeEventListener("change", notify);
 }
 
-type Corner = "free" | "ducked" | "footer";
+type Corner = "free" | "ducked" | "away";
 
-/** The mascot ducks below the edge while the Hero's demo links, the mail and GitHub links or the footer need the corner. */
-function useCorner() {
-  const [corner, setCorner] = useState<Corner>("ducked");
+// The figure's outermost pixels are transparent fur tips; the bubble is solid.
+const EDGE = 4;
+const PRESSABLE = 'main :is(a[href], button, summary, [role="button"], input, select, textarea), .site-footer a[href]';
+
+const shown = (element: Element) =>
+  element.checkVisibility?.({ visibilityProperty: true, opacityProperty: true }) ?? true;
+
+/** The mascot steps down while something to press passes under it, and away while even that would cover it. */
+function useCorner(standing: RefObject<HTMLElement | null>, ducked: RefObject<HTMLElement | null>, visited: boolean) {
+  const [corner, setCorner] = useState<Corner>("away");
   useEffect(() => {
-    const links = document.querySelectorAll(".hero-projects, #contact a, #github a");
-    const footer = document.querySelector(".site-footer");
-    if (!links.length || !footer || typeof IntersectionObserver === "undefined") return;
-    const visible = new Set<Element>();
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(({ target, isIntersecting }) =>
-        isIntersecting ? visible.add(target) : visible.delete(target),
-      );
-      setCorner(visible.has(footer) ? "footer" : visible.size ? "ducked" : "free");
-    });
-    links.forEach((link) => observer.observe(link));
-    observer.observe(footer);
-    return () => observer.disconnect();
-  }, []);
+    if (typeof IntersectionObserver === "undefined") return;
+    let observers: IntersectionObserver[] = [];
+    let frame = 0;
+
+    const watch = () => {
+      observers.forEach((observer) => observer.disconnect());
+      const targets = [...document.querySelectorAll(PRESSABLE)];
+      const { clientWidth, clientHeight } = document.documentElement;
+      const covered = { standing: [] as Set<Element>[], ducked: [] as Set<Element>[] };
+      const any = (sets: Set<Element>[]) => sets.some((set) => set.size > 0);
+      const update = () => setCorner(any(covered.ducked) ? "away" : any(covered.standing) ? "ducked" : "free");
+      observers = (["standing", "ducked"] as const).flatMap((pose) => {
+        const zone = (pose === "standing" ? standing : ducked).current;
+        const boxes = zone ? [zone, ...zone.children].map((element) => element.getBoundingClientRect()) : [];
+        return boxes
+          .map((box, index) => ({ box, edge: index === 0 ? EDGE : 0 }))
+          .filter(({ box }) => box.width > 0 && box.height > 0)
+          .map(({ box, edge }) => {
+            const seen = new Set<Element>();
+            covered[pose].push(seen);
+            const observer = new IntersectionObserver(
+              (entries) => {
+                entries.forEach(({ target, isIntersecting }) =>
+                  isIntersecting && shown(target) ? seen.add(target) : seen.delete(target),
+                );
+                update();
+              },
+              { rootMargin: `${-box.top - edge}px ${box.right - clientWidth - edge}px ${box.bottom - clientHeight - edge}px ${-box.left - edge}px` },
+            );
+            targets.forEach((target) => observer.observe(target));
+            return observer;
+          });
+      });
+    };
+    const rewatch = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(watch);
+    };
+    watch();
+    window.addEventListener("resize", rewatch);
+    const added = new MutationObserver(rewatch);
+    const main = document.querySelector("main");
+    if (main) added.observe(main, { childList: true, subtree: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      added.disconnect();
+      window.removeEventListener("resize", rewatch);
+      observers.forEach((observer) => observer.disconnect());
+    };
+  }, [standing, ducked, visited]);
   return corner;
 }
 
@@ -48,6 +91,7 @@ function followUps(lastQuestion: string | undefined): readonly TopicId[] {
 
 export function Assistant({ source = defaultSource }: { readonly source?: AnswerSource }) {
   const [open, setOpen] = useState(false);
+  const [returning, setReturning] = useState(false);
   const [visited, setVisited] = useState(false);
   const [cue, setCue] = useState<MascotCue>({ mood: "idle" });
   const [design, setDesign] = useState<DesignId | null>(null);
@@ -57,7 +101,9 @@ export function Assistant({ source = defaultSource }: { readonly source?: Answer
     () => window.matchMedia?.(REDUCED_MOTION).matches ?? false,
     () => false,
   );
-  const corner = useCorner();
+  const standingRef = useRef<HTMLDivElement>(null);
+  const duckedRef = useRef<HTMLDivElement>(null);
+  const corner = useCorner(standingRef, duckedRef, visited);
   const launcherRef = useRef<HTMLButtonElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -73,6 +119,7 @@ export function Assistant({ source = defaultSource }: { readonly source?: Answer
   };
   const hide = () => {
     setOpen(false);
+    setReturning(true);
     setCue({ mood: "idle" });
     requestAnimationFrame(() => launcherRef.current?.focus({ preventScroll: true }));
   };
@@ -120,16 +167,26 @@ export function Assistant({ source = defaultSource }: { readonly source?: Answer
       className={styles.assistant}
       aria-label="チャット案内"
       data-open={open}
-      data-corner={open ? "free" : corner}
+      data-corner={open ? "free" : returning && corner === "away" ? "ducked" : corner}
       data-visited={visited}
       onKeyDown={(event) => {
         if (event.key === "Escape" && !event.nativeEvent.isComposing && open && !design) hide();
       }}
     >
+      <div className={styles.zones} aria-hidden="true">
+        <div ref={standingRef} className={styles.launcher} data-pose="free">
+          <span className={styles.bubble}>何か聞いてみる？</span>
+        </div>
+        <div ref={duckedRef} className={styles.launcher} data-pose="ducked">
+          <span className={styles.bubble}>何か聞いてみる？</span>
+        </div>
+      </div>
       <button
         ref={launcherRef}
         type="button"
         className={styles.launcher}
+        data-pose={open || corner === "free" ? "free" : "ducked"}
+        onBlur={() => setReturning(false)}
         aria-expanded={open}
         aria-controls="assistant-panel"
         aria-label="何か聞いてみる？ チャットを開く"

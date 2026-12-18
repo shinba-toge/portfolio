@@ -339,6 +339,10 @@
     margin-inline-start: -6cqw;
     --crown-camera-distance: 8.5;
   }
+
+  .hero:global(.masthead) :global(.crown-poster) {
+    background-image: url("/art/crown-poster-near.webp");
+  }
 }
 
 /* At ordinary text sizes, shorter desktop windows should show the complete
