@@ -23,36 +23,132 @@
 
 .controls {
   position: absolute;
-  inset: auto 10px 10px;
+  inset: auto 0 0;
+  display: grid;
+  gap: 6px;
+  padding: 18px 8px 8px;
+  background: linear-gradient(transparent, rgb(8 14 24 / 72%));
+}
+
+.buttons {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
+}
+
+.push {
+  margin-inline-start: auto;
 }
 
 .controls button {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
   min-height: 32px;
-  padding: 5px 8px;
-  white-space: nowrap;
+  padding: 0;
   border: 0;
   background: var(--ink);
   color: white;
-  font: inherit;
-  font-size: 0.75rem;
-  font-weight: 700;
   transform: skew(-6deg);
   cursor: pointer;
 }
 
-.controls button[aria-label] {
-  min-width: 36px;
+.controls button:focus-visible,
+.seek:focus-visible,
+.close:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.seek {
+  --progress: 0%;
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.seek:disabled {
+  cursor: default;
+}
+
+.seek::-webkit-slider-runnable-track {
+  height: 4px;
+  background: linear-gradient(to right, var(--blue) var(--progress), rgb(255 255 255 / 45%) var(--progress));
+}
+
+.seek::-moz-range-track {
+  height: 4px;
+  background: linear-gradient(to right, var(--blue) var(--progress), rgb(255 255 255 / 45%) var(--progress));
+}
+
+.seek::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  appearance: none;
+}
+
+.seek::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+}
+
+.lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.lightbox[open] {
   display: grid;
   place-items: center;
 }
 
-.controls button:focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: 2px;
+.lightbox::backdrop {
+  background: rgb(8 14 24 / 88%);
+}
+
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+.large {
+  height: min(88dvh, calc((100vw - 32px) * 16 / 9));
+  margin: 0;
+  border: 0;
+}
+
+.large .controls {
+  padding: 28px 12px 12px;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / 40%);
+  background: rgb(8 14 24 / 60%);
+  color: white;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .short figcaption {

@@ -120,13 +120,13 @@ flowchart LR
 
 | 検査 | 結果（2026年12月21日） |
 | --- | ---: |
-| 単体テスト | 105 件成功 |
-| 実際のブラウザでの操作テスト | 70 件成功 |
+| 単体テスト | 113 件成功 |
+| 実際のブラウザでの操作テスト | 74 件成功 |
 | 型チェック、lint、ビルド | 成功 |
 
 ## 使った技術
 
-Next.js 16 / React 19 / TypeScript / Three.js（React Three Fiber）/ Vitest / Playwright / Cloudflare Workers（静的配信）
+Next.js 16 / React 19 / TypeScript / Three.js（React Three Fiber）/ Vitest / Playwright / Cloudflare Workers（静的配信。動画だけ、途中から読む要求に Worker で答える）
 
 ## 手元で動かす
 
