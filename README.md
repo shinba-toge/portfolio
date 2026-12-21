@@ -118,10 +118,10 @@ flowchart LR
 
 ## 品質の確かめ方
 
-| 検査 | 結果（2026年12月16日） |
+| 検査 | 結果（2026年12月21日） |
 | --- | ---: |
 | 単体テスト | 105 件成功 |
-| 実際のブラウザでの操作テスト | 54 件成功 |
+| 実際のブラウザでの操作テスト | 70 件成功 |
 | 型チェック、lint、ビルド | 成功 |
 
 ## 使った技術
@@ -143,11 +143,22 @@ npm run dev -- --hostname 127.0.0.1
 ```sh
 npm run check                    # lint、型、単体テスト、ビルド
 npx playwright install chromium  # 初回だけ
-npm run test:e2e
+npm run test:e2e                 # 通常のビルドと、仮のショート動画を入れたビルドを作ってから動かす
 npm run build:static             # out/ に静的ファイルを書き出す
 ```
 
-`build:static` は通常のビルド結果を上書きします。操作テストの前に `npm run build` をやり直してください。
+`build:static` は通常のビルド結果を上書きします。`npm run test:e2e` は、ビルドを作り直してから動きます。
+
+</details>
+
+<details>
+<summary>ショート動画の足し方</summary>
+
+```sh
+node scripts/prepare-short.mjs <動画ファイル> <id>  # public/shorts/<id>.mp4 と <id>.jpg を作る
+```
+
+続けて、`src/data/portfolio.ts` の `shortVideos` に `{ id, title, description }` を 1 件足します。動画は 60 秒以内、1 ファイル 25 MB までです。1 本もないあいだは、セクションもメニューの項目も出ません。
 
 </details>
 

@@ -820,6 +820,48 @@ html:has(.editorial) {
   overflow-wrap: anywhere;
 }
 
+.editorial .shorts {
+  margin-top: clamp(48px, 7vw, 88px);
+}
+
+.editorial .shorts-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 24px;
+}
+
+.editorial .shorts-heading h3 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.editorial .shorts-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 550;
+  word-break: auto-phrase;
+}
+
+.editorial .shorts-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: clamp(16px, 2.5vw, 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 691px) {
+  .editorial .shorts-list {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
 .editorial .about-grid {
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
 }
@@ -975,6 +1017,9 @@ html:has(.editorial) {
     gap: 10px;
     font-size: 0.8125rem;
     flex-wrap: wrap;
+  }
+  .editorial .site-header .nav-shorts {
+    display: none;
   }
   .editorial .site-header .nav-link::before {
     inset-inline: -4px;

@@ -1677,3 +1677,17 @@ test("hero CTA and demonstration links share the header's long graphic shadow an
     await b.close();
   }
 });
+
+test("with no shorts listed there is no shorts section, menu link or video request", async ({ page }) => {
+  const requested: string[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.startsWith("/shorts/")) requested.push(request.url());
+  });
+  await page.goto("/");
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator("#shorts")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Shorts" })).toHaveCount(0);
+  await expect(page.locator("video")).toHaveCount(0);
+  expect(requested).toEqual([]);
+});

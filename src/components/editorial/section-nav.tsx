@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { shortVideos } from "@/data/portfolio";
 import styles from "./section-nav.module.css";
 
 const sectionLinks = [
   { href: "#engineering", label: "Engineering" },
   { href: "#works", label: "Works" },
+  ...(shortVideos.length > 0 ? [{ href: "#shorts", label: "Shorts", wideOnly: true }] : []),
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
   { href: "#github", label: "GitHub" },
@@ -55,8 +57,15 @@ export function SectionNav() {
       hidden={!visible}
     >
       <div className={`${styles.rail} graphic-shadow`} data-nav-rail>
-        {sectionLinks.map(({ href, label }) => (
-          <a href={href} key={href} lang="en">{label}</a>
+        {sectionLinks.map((link) => (
+          <a
+            href={link.href}
+            key={link.href}
+            lang="en"
+            className={"wideOnly" in link ? styles.wideOnly : undefined}
+          >
+            {link.label}
+          </a>
         ))}
       </div>
       <a className={`${styles.top} graphic-shadow`} data-nav-top href="#top" lang="en">

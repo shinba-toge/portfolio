@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ComicScene } from "@/components/comic/comic-scene";
 import { ContactMail } from "@/components/contact/contact-mail";
+import { ShortVideo } from "@/components/shorts/short-video";
 import { contactEmail, demoUrls } from "@/data/public-links";
 import {
   DepthBackground,
@@ -9,6 +10,7 @@ import {
 import {
   primaryStack,
   projects,
+  shortVideos,
   techStack,
   technologyIcons,
   type PreviewKind,
@@ -43,6 +45,11 @@ export function EditorialHeader() {
         <a className="nav-link" href="#works" lang="en">
           Works
         </a>
+        {shortVideos.length > 0 && (
+          <a className="nav-link nav-shorts" href="#shorts" lang="en">
+            Shorts
+          </a>
+        )}
         <a className="nav-link" href="#about" lang="en">
           About
         </a>
@@ -190,6 +197,23 @@ export function WorkGrid() {
           );
         })}
       </div>
+      {shortVideos.length > 0 && (
+        <section id="shorts" className="shorts" aria-labelledby="shorts-title">
+          <div className="shorts-heading">
+            <h3 id="shorts-title" lang="en">
+              Shorts
+            </h3>
+            <p>作っているプロダクトを、1 分以内の動画で。</p>
+          </div>
+          <ul className="shorts-list">
+            {shortVideos.map((video) => (
+              <li key={video.id}>
+                <ShortVideo video={video} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </section>
   );
 }

@@ -1,6 +1,7 @@
 # dependencies and builds
 node_modules/
 .next/
+.next-shorts/
 out/
 coverage/
 playwright-report/

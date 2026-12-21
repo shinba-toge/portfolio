@@ -1,0 +1,79 @@
+.short {
+  margin: 0;
+  min-width: 0;
+}
+
+.frame {
+  --graphic-shadow-depth: 8px;
+  position: relative;
+  aspect-ratio: 9 / 16;
+  margin-inline-end: var(--graphic-shadow-depth);
+  margin-block-end: var(--graphic-shadow-depth);
+  border: 1px solid var(--line);
+  background: #0d1b2e;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.controls {
+  position: absolute;
+  inset: auto 10px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.controls button {
+  min-height: 32px;
+  padding: 5px 8px;
+  white-space: nowrap;
+  border: 0;
+  background: var(--ink);
+  color: white;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transform: skew(-6deg);
+  cursor: pointer;
+}
+
+.controls button[aria-label] {
+  min-width: 36px;
+  display: grid;
+  place-items: center;
+}
+
+.controls button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.short figcaption {
+  padding: 14px 0 0;
+  line-height: 1.4;
+}
+
+.short h4 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 740;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.short p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  word-break: auto-phrase;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}

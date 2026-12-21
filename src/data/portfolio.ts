@@ -33,6 +33,15 @@ export const projects = [
   },
 ] as const satisfies readonly PortfolioProject[];
 
+export interface ShortVideo {
+  /** `public/shorts/<id>.mp4` and `public/shorts/<id>.jpg`, made by `scripts/prepare-short.mjs`. */
+  readonly id: string;
+  readonly title: string;
+  readonly description: string;
+}
+
+export const shortVideos: readonly ShortVideo[] = [];
+
 export const techStack = [
   {
     category: "Web / UI",

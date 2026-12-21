@@ -22,7 +22,7 @@ type Corner = "free" | "ducked" | "away";
 
 // The figure's outermost pixels are transparent fur tips; the bubble is solid.
 const EDGE = 4;
-const PRESSABLE = 'main :is(a[href], button, summary, [role="button"], input, select, textarea), .site-footer a[href]';
+const PRESSABLE = 'main :is(a[href], button, summary, [role="button"], input, select, textarea, video), .site-footer a[href]';
 
 const HIDING = { free: 0, ducked: 1, away: 2 } as const;
 const RISE_AFTER_SCROLL_MS = 500;

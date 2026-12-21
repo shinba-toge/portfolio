@@ -161,6 +161,11 @@
   .nav .top {
     padding-inline: 9px;
   }
+
+  /* The shorts follow the works, so phones keep the shorter rail. */
+  .nav .rail .wideOnly {
+    display: none;
+  }
 }
 
 
