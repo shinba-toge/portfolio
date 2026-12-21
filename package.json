@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:static": "STATIC_EXPORT=1 next build",
+    "build:static": "node scripts/short-sizes.mjs && STATIC_EXPORT=1 next build",
     "build:shorts-fixture": "SHORTS_FIXTURE=1 next build",
     "start": "next start",
     "lint": "eslint .",

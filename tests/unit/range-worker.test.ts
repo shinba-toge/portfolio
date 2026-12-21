@@ -1,5 +1,23 @@
-import { describe, expect, it, vi } from "vitest";
+import { readdirSync, statSync } from "node:fs";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import worker, { serveRange } from "../../worker/index";
+import shortSizes from "../../worker/short-sizes.json";
+
+class FixedLengthStream extends TransformStream<Uint8Array, Uint8Array> {
+  constructor(length: number) {
+    let seen = 0;
+    super({
+      transform(chunk, controller) {
+        seen += chunk.byteLength;
+        controller.enqueue(chunk);
+      },
+      flush() {
+        if (seen !== length) throw new Error(`expected ${length} bytes, got ${seen}`);
+      },
+    });
+  }
+}
+beforeEach(() => vi.stubGlobal("FixedLengthStream", FixedLengthStream));
 
 const bytes = Uint8Array.from({ length: 100 }, (_, index) => index);
 const assets = {
@@ -18,10 +36,12 @@ const assets = {
     });
   }),
 };
+const sizes = { "/shorts/a.mp4": 100 };
 const get = (headers: Record<string, string> = {}, method = "GET") =>
   serveRange(
     new Request("https://example.com/shorts/a.mp4", { method, headers }),
     assets,
+    sizes,
   );
 
 describe("shorts range worker", () => {
@@ -37,6 +57,44 @@ describe("shorts range worker", () => {
     expect(assets.fetch.mock.lastCall![0].headers.get("Range")).toBeNull();
   });
 
+  it("stops reading the file once the range is sent", async () => {
+    let pulled = 0;
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        controller.enqueue(bytes.subarray(pulled * 10, pulled * 10 + 10));
+        pulled += 1;
+        if (pulled === 10) controller.close();
+      },
+    });
+    const response = await serveRange(
+      new Request("https://example.com/shorts/a.mp4", { headers: { Range: "bytes=12-15" } }),
+      { fetch: async () => new Response(body) },
+      sizes,
+    );
+    expect([...new Uint8Array(await response.arrayBuffer())]).toEqual([12, 13, 14, 15]);
+    expect(pulled).toBeLessThan(5);
+  });
+
+  it("returns the whole file when its size is not recorded", async () => {
+    const response = await serveRange(
+      new Request("https://example.com/shorts/b.mp4", { headers: { Range: "bytes=0-1" } }),
+      assets,
+      sizes,
+    );
+    expect(response.status).toBe(200);
+    expect((await response.arrayBuffer()).byteLength).toBe(100);
+  });
+
+  it("records the size of every short in public/shorts", () => {
+    const dir = "public/shorts/";
+    const actual = Object.fromEntries(
+      readdirSync(dir)
+        .filter((name) => name.endsWith(".mp4"))
+        .map((name) => [`/shorts/${name}`, statSync(dir + name).size]),
+    );
+    expect(shortSizes).toEqual(actual);
+  });
+
   it("cuts a range that spans several chunks of the file", async () => {
     const response = await get({ Range: "bytes=5-41" });
     expect([...new Uint8Array(await response.arrayBuffer())]).toEqual(
@@ -48,6 +106,7 @@ describe("shorts range worker", () => {
     const response = await serveRange(
       new Request("https://example.com/shorts/a.mp4", { headers: { Range: "bytes=0-1" } }),
       { fetch: async () => new Response(bytes, { headers: { "Content-Encoding": "br" } }) },
+      sizes,
     );
     expect(response.status).toBe(200);
     expect((await response.arrayBuffer()).byteLength).toBe(100);

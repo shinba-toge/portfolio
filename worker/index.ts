@@ -1,4 +1,10 @@
 /** Workers static assets ignore Range, which Safari needs to play video, so `/shorts/*` is answered here. */
+import shortSizes from "./short-sizes.json";
+
+declare class FixedLengthStream extends TransformStream<Uint8Array, Uint8Array> {
+  constructor(length: number);
+}
+
 export interface Assets {
   fetch(request: Request): Promise<Response>;
 }
@@ -20,9 +26,23 @@ function parseRange(
   return { start, end };
 }
 
+function slice(start: number, length: number): TransformStream<Uint8Array, Uint8Array> {
+  let offset = 0;
+  return new TransformStream({
+    transform(chunk, controller) {
+      const from = Math.max(start - offset, 0);
+      const to = Math.min(start + length - offset, chunk.byteLength);
+      offset += chunk.byteLength;
+      if (from < to) controller.enqueue(chunk.subarray(from, to));
+      if (offset >= start + length) controller.terminate();
+    },
+  });
+}
+
 export async function serveRange(
   request: Request,
   assets: Assets,
+  sizes: Readonly<Record<string, number>>,
 ): Promise<Response> {
   const range = request.headers.get("Range");
   const ifRange = request.headers.get("If-Range");
@@ -35,26 +55,27 @@ export async function serveRange(
   const asset = await assets.fetch(plain);
   const headers = new Headers(asset.headers);
   headers.set("Accept-Ranges", "bytes");
-
-  const etag = asset.headers.get("ETag");
-  const useRange =
-    request.method === "GET" &&
-    asset.status === 200 &&
-    range &&
-    (!ifRange || ifRange === etag) &&
-    !asset.headers.has("Content-Encoding");
-  if (!useRange)
-    return new Response(asset.body, {
+  const whole = () =>
+    new Response(asset.body, {
       status: asset.status,
       statusText: asset.statusText,
       headers,
     });
 
-  const body = await asset.arrayBuffer();
-  const size = body.byteLength;
+  const size = sizes[new URL(request.url).pathname];
+  const useRange =
+    request.method === "GET" &&
+    asset.status === 200 &&
+    range &&
+    size !== undefined &&
+    (!ifRange || ifRange === asset.headers.get("ETag")) &&
+    !asset.headers.has("Content-Encoding");
+  if (!useRange) return whole();
+
   const part = parseRange(range, size);
-  if (part === null) return new Response(body, { status: 200, headers });
+  if (part === null) return whole();
   if (part === "unsatisfiable") {
+    await asset.body?.cancel();
     headers.set("Content-Range", `bytes */${size}`);
     headers.set("Content-Length", "0");
     return new Response(null, { status: 416, headers });
@@ -62,12 +83,13 @@ export async function serveRange(
   const length = part.end - part.start + 1;
   headers.set("Content-Range", `bytes ${part.start}-${part.end}/${size}`);
   headers.set("Content-Length", String(length));
-  return new Response(new Uint8Array(body, part.start, length), { status: 206, headers });
+  const body = length === size ? asset.body! : asset.body!.pipeThrough(slice(part.start, length));
+  return new Response(body.pipeThrough(new FixedLengthStream(length)), { status: 206, headers });
 }
 
 const worker = {
   fetch(request: Request, env: { readonly ASSETS: Assets }) {
-    return serveRange(request, env.ASSETS);
+    return serveRange(request, env.ASSETS, shortSizes);
   },
 };
 
