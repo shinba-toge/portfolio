@@ -40,7 +40,13 @@ export interface ShortVideo {
   readonly description: string;
 }
 
-export const shortVideos: readonly ShortVideo[] = [];
+export const shortVideos: readonly ShortVideo[] = [
+  {
+    id: "kaigo-sottonetto",
+    title: "介護そっとねっと 介護をより身近に",
+    description: "携わったネイティブアプリ「介護そっとねっと」を紹介する PR 動画です。",
+  },
+];
 
 export const techStack = [
   {

@@ -58,6 +58,7 @@
 .short figcaption {
   padding: 14px 0 0;
   line-height: 1.4;
+  word-break: auto-phrase;
 }
 
 .short h4 {

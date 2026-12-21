@@ -203,7 +203,7 @@ export function WorkGrid() {
             <h3 id="shorts-title" lang="en">
               Shorts
             </h3>
-            <p>作っているプロダクトを、1 分以内の動画で。</p>
+            <p>AI を用いた動画生成で、PR 動画などにも対応しています。</p>
           </div>
           <ul className="shorts-list">
             {shortVideos.map((video) => (

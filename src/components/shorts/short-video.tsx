@@ -72,7 +72,7 @@ export function ShortVideo({ video }: { readonly video: Video }) {
           onVolumeChange={(event) => setMuted(event.currentTarget.muted)}
         />
         <div className={styles.controls}>
-          <button type="button" onClick={togglePlay} aria-label={playing ? "一時停止" : "再生"}>
+          <button type="button" onClick={togglePlay} aria-label={`${playing ? "一時停止" : "再生"}: ${video.title}`}>
             <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
               <path d={playing ? "M2 1h3v10H2zM7 1h3v10H7z" : "M2 1l9 5-9 5z"} fill="currentColor" />
             </svg>

@@ -1220,7 +1220,7 @@ test("post-Hero navigation uses a separate angular rail and Top stamp with reser
   await expect(nav).toBeVisible();
   const rail = nav.locator("[data-nav-rail]");
   const top = nav.locator("[data-nav-top]");
-  await expect(rail.getByRole("link")).toHaveCount(5);
+  await expect(rail.getByRole("link")).toHaveCount(6);
   await expect(top).toHaveAttribute("href", "#top");
   expect(
     await nav
@@ -1229,6 +1229,7 @@ test("post-Hero navigation uses a separate angular rail and Top stamp with reser
   ).toEqual([
     "#engineering",
     "#works",
+    "#shorts",
     "#about",
     "#contact",
     "#github",
@@ -1628,7 +1629,7 @@ test("hero CTA and demonstration links share the header's long graphic shadow an
       await nav
         .getByRole("link")
         .evaluateAll((links) => links.map((link) => link.getAttribute("href"))),
-    ).toEqual(["#engineering", "#works", "#about", "#contact", "#github"]);
+    ).toEqual(["#engineering", "#works", "#shorts", "#about", "#contact", "#github"]);
     const cta = p.locator(".hero-copy .skew-cta");
     const cards = p.locator(".hero-projects > a");
     const readShadow = async (link: import("@playwright/test").Locator) =>
@@ -1678,16 +1679,20 @@ test("hero CTA and demonstration links share the header's long graphic shadow an
   }
 });
 
-test("with no shorts listed there is no shorts section, menu link or video request", async ({ page }) => {
+test("the listed short loads only when reached, then plays muted", async ({ page }) => {
   const requested: string[] = [];
   page.on("request", (request) => {
-    if (new URL(request.url()).pathname.startsWith("/shorts/")) requested.push(request.url());
+    if (new URL(request.url()).pathname.endsWith(".mp4")) requested.push(request.url());
   });
   await page.goto("/");
-  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
   await page.waitForLoadState("networkidle");
-  await expect(page.locator("#shorts")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Shorts" })).toHaveCount(0);
-  await expect(page.locator("video")).toHaveCount(0);
   expect(requested).toEqual([]);
+  const video = page.getByRole("region", { name: "Shorts" }).locator("video").first();
+  await expect(video).toHaveAttribute("src", "/shorts/kaigo-sottonetto.mp4");
+  const poster = await page.request.get((await video.getAttribute("poster"))!);
+  expect(poster.status()).toBe(200);
+  await video.scrollIntoViewIfNeeded();
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 15_000 }).toBeGreaterThan(0.5);
+  expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
+  expect(requested.length).toBeGreaterThan(0);
 });

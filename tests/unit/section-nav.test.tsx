@@ -41,7 +41,7 @@ describe("SectionNav", () => {
     expect(screen.getByRole("navigation", { name: "ページ内ナビゲーション" })).toBeVisible();
     const links = within(nav).getAllByRole("link");
     const destinations = [
-      ["Engineering", "#engineering"], ["Works", "#works"], ["About", "#about"],
+      ["Engineering", "#engineering"], ["Works", "#works"], ["Shorts", "#shorts"], ["About", "#about"],
       ["Contact", "#contact"], ["GitHub", "#github"], ["Top", "#top"],
     ];
     expect(links).toHaveLength(destinations.length);

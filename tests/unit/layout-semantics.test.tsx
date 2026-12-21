@@ -31,6 +31,7 @@ describe("portfolio landmarks", () => {
     expect(navigationTargets).toEqual([
       "#engineering",
       "#works",
+      "#shorts",
       "#about",
       "#contact",
       "#github",
