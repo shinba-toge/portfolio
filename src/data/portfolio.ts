@@ -46,6 +46,21 @@ export const shortVideos: readonly ShortVideo[] = [
     title: "介護そっとねっと 介護をより身近に",
     description: "携わったネイティブアプリ「介護そっとねっと」を紹介する PR 動画です。",
   },
+  {
+    id: "kids-ai-rules",
+    title: "おうちの AI ルール",
+    description: "子どもに AI を使わせる前に、家庭で決めておきたい約束を伝える動画です。",
+  },
+  {
+    id: "japan-first-month",
+    title: "Your First 30 Days in Japan",
+    description: "来日したばかりの人に、14 日以内の住所の届け出を伝える動画です。",
+  },
+  {
+    id: "molkky-together",
+    title: "モルック、みんなでやるから楽しい",
+    description: "モルックは、仲間と遊ぶほど楽しいことを伝える動画です。",
+  },
 ];
 
 export const techStack = [
